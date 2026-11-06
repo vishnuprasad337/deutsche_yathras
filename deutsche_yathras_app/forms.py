@@ -26,11 +26,10 @@ class TourPackageForm(forms.ModelForm):
             "duration",
             "price_from",
             "package_type",
+            "is_featured",
             "highlights",
             "inclusions",
         ]
-
-
 # ============================================================
 # DESTINATION FORM
 # ============================================================

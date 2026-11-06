@@ -10,7 +10,7 @@ urlpatterns = [
     # ============================================================
 
     path(
-        "admin-login/",
+        "login/",
         views.admin_login,
         name="admin_login",
     ),

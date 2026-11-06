@@ -1,5 +1,4 @@
 {% load static %}
-{% load static %}
 <!DOCTYPE html>
 <html class="no-js" lang="en">
 
@@ -17,11 +16,10 @@
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicon/apple-touch-icon.png' %}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon/favicon-32x32.png' %}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon/favicon-16x16.png' %}">
-    <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}">
+    <!-- Favicon (same as the frontend site) -->
+    <link rel="icon" type="image/x-icon" href="{% static 'frontend/favicon (4).ico' %}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{% static 'frontend/favicon (1).png' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'frontend/apple-touch-icon (2).png' %}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
@@ -32,35 +30,6 @@
     <link rel="stylesheet" href="{% static 'admin-static/assets/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'admin-static/assets/css/icofont.min.css' %}">
     <link rel="stylesheet" href="{% static 'admin-static/assets/css/style.css' %}">
-
-
-
-     <!-- FAVICONS ICON -->
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="{% static 'assets/images/favicon/apple-touch-icon.png' %}"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="{% static 'assets/images/favicon/favicon-32x32.png' %}"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="{% static 'assets/images/favicon/favicon-16x16.png' %}"
-    />
-    <link
-      rel="manifest"
-      href="{% static 'assets/images/favicon/site.webmanifest' %}"
-    />
-    <link
-      rel="shortcut icon"
-      href="{% static 'assets/images/favicon/favicon.ico' %}"
-    />
 
 
     <!-- Professional Dashboard CSS -->
@@ -137,7 +106,7 @@
             --dark-blue: #1e40af;
             --light-blue: #dbeafe;
             --sidebar-width: 280px;
-            --header-height: 70px;
+           --header-height: 90px;
             --white: #ffffff;
             --gray-50: #f9fafb;
             --gray-100: #f3f4f6;
@@ -206,20 +175,21 @@
         }
 
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--primary-blue);
-            font-weight: 700;
-            font-size: 20px;
-            text-decoration: none;
-        }
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-blue);
+    font-weight: 700;
+    font-size: 20px;
+    text-decoration: none;
+    padding-left: 20px;
+}
 
         .logo img {
-            height: 40px;
-            width: auto;
-            object-fit: contain;
-        }
+    height: 80px;
+    width: auto;
+    object-fit: contain;
+}
 
         .header-right {
             margin-left: auto;
@@ -1014,7 +984,7 @@
             </button>
 
             <a href="{% url 'admin_dashboard' %}" class="logo">
-                <img src="{% static 'frontend/logo.png' %}" alt="deutsche">
+                <img src="{% static 'frontend/logo-3dd.png' %}" alt="Deutsche Yathras">
             </a>
         </div>
 
@@ -1248,7 +1218,6 @@
     <script src="{% static 'admin-static/assets/js/bootstrap.min.js' %}"></script>
 
     <script>
-        // Mobile menu toggle
         // Mobile menu toggle
         document.addEventListener('DOMContentLoaded', function () {
             const mobileMenuToggle = document.getElementById('mobileMenuToggle');

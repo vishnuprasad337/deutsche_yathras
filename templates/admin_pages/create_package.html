@@ -10,7 +10,6 @@
             <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12">
                 <div class="dashboard__section__title">
                     <h4 class="mb-0">{% if package %}Update{% else %}Add{% endif %} Tour Package</h4>
-
                 </div>
 
                 <div class="row mt-4">
@@ -19,6 +18,7 @@
                             novalidate>
                             {% csrf_token %}
                             <div class="row">
+
                                 <!-- Name -->
                                 <div class="col-12 mb-4">
                                     <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
@@ -44,20 +44,31 @@
                                     {% endif %}
                                 </div>
 
-<!-- Package Type -->
-<div class="col-md-6 mb-4">
-    <label for="package_type" class="form-label">Package Type <span class="text-danger">*</span></label>
-    <select name="package_type" id="package_type" class="form-control modern-input" required>
-        {% for value, label in form.fields.package_type.choices %}
-            <option value="{{ value }}" {% if form.package_type.value == value %}selected{% endif %}>
-                {{ label }}
-            </option>
-        {% endfor %}
-    </select>
-    <div class="invalid-feedback">Please select a package type.</div>
-</div>
+                                <!-- Package Type -->
+                                <div class="col-md-6 mb-4">
+                                    <label for="package_type" class="form-label">Package Type <span class="text-danger">*</span></label>
+                                    <select name="package_type" id="package_type" class="form-control modern-input" required>
+                                        {% for value, label in form.fields.package_type.choices %}
+                                            <option value="{{ value }}" {% if form.package_type.value == value %}selected{% endif %}>
+                                                {{ label }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <div class="invalid-feedback">Please select a package type.</div>
+                                </div>
 
-
+                                <!-- Featured Toggle -->
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label d-block">Featured</label>
+                                    <div class="form-check form-switch featured-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                            name="is_featured" id="is_featured"
+                                            {% if form.is_featured.value %}checked{% endif %}>
+                                        <label class="form-check-label" for="is_featured">
+                                            Show this package on the home page
+                                        </label>
+                                    </div>
+                                </div>
 
                                 <!-- Duration & Price -->
                                 <div class="col-md-6 mb-4">
@@ -80,7 +91,7 @@
                                         required>{{ form.description.value|default:'' }}</textarea>
                                     <div class="invalid-feedback">Please provide a description.</div>
                                 </div>
-                                
+
                                 <!-- Highlights -->
                                 <div class="col-12 mb-4">
                                     <label for="highlights" class="form-label">Highlights</label>
@@ -88,7 +99,7 @@
                                         class="form-control uni-description modern-input" rows="5"
                                         >{{ form.highlights.value|default:'' }}</textarea>
                                 </div>
-                                
+
                                 <!-- Inclusions -->
                                 <div class="col-12 mb-4">
                                     <label for="inclusions" class="form-label">Inclusions</label>
@@ -104,6 +115,7 @@
                                         <a href="{% url 'admin_package_list' %}" class="btn btn-secondary py-2 px-4" style="border-radius: 8px;">Cancel</a>
                                     </div>
                                 </div>
+
                             </div>
                         </form>
                     </div>
@@ -120,6 +132,10 @@
     .image-preview img { max-width: 100%; max-height: 100%; object-fit: cover; }
     .modern-input { border: 1px solid #d1d5db; border-radius: 8px; padding: 0.85rem 1rem; font-size: 1rem; }
     .default__button { background: #4f46e5; color: #fff; padding: 0.85rem 1.6rem; border-radius: 8px; font-weight: 500; border: none; transition: background 0.3s; }
+    .featured-switch { padding: 0.85rem 0 0.85rem 2.5rem; min-height: 50px; display: flex; align-items: center; }
+    .featured-switch .form-check-input { width: 2.75rem; height: 1.45rem; cursor: pointer; }
+    .featured-switch .form-check-input:checked { background-color: #4f46e5; border-color: #4f46e5; }
+    .featured-switch .form-check-label { margin-left: 0.6rem; cursor: pointer; }
 </style>
 {% endblock %}
 
@@ -128,7 +144,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const textareas = ['#description', '#highlights', '#inclusions'];
-        
+
         textareas.forEach(selector => {
             const el = document.querySelector(selector);
             if (el) {

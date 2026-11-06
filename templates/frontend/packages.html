@@ -147,7 +147,16 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
     pointer-events:none;
 }
 .dy-pkg-badge i{margin-right:4px;color:var(--dy-gold);}
-
+/* featured badge (top left) */
+.dy-pkg-featured{
+    position:absolute;top:18px;left:18px;z-index:2;
+    padding:8px 16px;border-radius:50px;
+    background:#f4813f;color:#fff;
+    font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    box-shadow:0 6px 16px rgba(244,129,63,.4);
+    pointer-events:none;
+}
+.dy-pkg-featured i{margin-right:4px;}
 /* text block */
 .dy-pkg-body{
     position:absolute;left:0;right:0;bottom:0;z-index:2;
@@ -334,7 +343,10 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                 <a href="{% url 'package_detail' slug=package.slug %}"
                    class="dy-pkg-cover"
                    aria-label="View details for {{ package.name }}"></a>
-
+                <!-- FEATURED BADGE -->
+{% if package.is_featured %}
+<span class="dy-pkg-featured"><i class="fa-solid fa-star" aria-hidden="true"></i> Featured</span>
+{% endif %}
                 <!-- DURATION BADGE -->
                 {% if package.duration %}
                 <span class="dy-pkg-badge"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{ package.duration }}</span>

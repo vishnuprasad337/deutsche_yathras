@@ -64,6 +64,10 @@ class TourPackage(OptimizedImageModel):
         default="domestic",
         help_text="Category of the tour package",
     )
+    is_featured = models.BooleanField(
+    default=False,
+    help_text="Show this package on the home page",
+)
     highlights = models.TextField(blank=True, help_text="Key highlights, one per line")
     inclusions = models.TextField(blank=True, help_text="What is included, one per line")
     created_at = models.DateTimeField(auto_now_add=True)

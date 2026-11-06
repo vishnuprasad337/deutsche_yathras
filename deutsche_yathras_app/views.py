@@ -37,7 +37,7 @@ from .models import (
 def admin_required(view_func):
 
     @wraps(view_func)
-    @login_required(login_url="admin-login")
+    @login_required(login_url="admin_login")
     def wrapper(request, *args, **kwargs):
 
         if not request.user.is_staff:
@@ -142,7 +142,7 @@ def admin_login(request):
 # ADMIN LOGOUT
 # ============================================================
 
-@admin_required
+
 def admin_logout(request):
 
     logout(request)
@@ -153,7 +153,7 @@ def admin_logout(request):
     )
 
     return redirect(
-        "admin-login"
+        "admin_login"
     )
 
 
@@ -1073,7 +1073,7 @@ def admin_enquiry_delete(request, pk):
 
 
 def home(request):
-    packages = TourPackage.objects.all()[:12]
+    packages = TourPackage.objects.filter(is_featured=True)[:12]
 
     destinations = Destination.objects.all()
 
@@ -1104,7 +1104,7 @@ def home(request):
 
 
 def about(request):
-    packages = TourPackage.objects.all()[:12]
+    packages = TourPackage.objects.filter(is_featured=True)[:12]
     testimonials = Testimonial.objects.all().order_by(
         "-created_at", "-id"
         )

@@ -646,7 +646,24 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 	pointer-events: none;
 }
 .dy-pc-badge i { margin-right: 4px; color: #f5a623; }
-
+/* featured badge (top left) */
+.dy-pc-featured {
+	position: absolute;
+	top: 18px;
+	left: 18px;
+	z-index: 2;
+	padding: 8px 16px;
+	border-radius: 50px;
+	background: #f4813f;
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	box-shadow: 0 6px 16px rgba(244, 129, 63, .4);
+	pointer-events: none;
+}
+.dy-pc-featured i { margin-right: 4px; }
 /* text block */
 .dy-pc-body {
 	position: absolute;
@@ -1642,9 +1659,13 @@ document.addEventListener('click', function (e) {
                         <!-- whole card is clickable (Know More page) -->
                         <a href="{% url 'packages' %}" class="dy-pc-cover" aria-label="View {{ package.name }}"></a>
 
-                        {% if package.duration %}
-                        <span class="dy-pc-badge"><i class="fa-regular fa-clock"></i> {{ package.duration }}</span>
-                        {% endif %}
+                        {% if package.is_featured %}
+<span class="dy-pc-featured"><i class="fa-solid fa-star"></i> Featured</span>
+{% endif %}
+
+{% if package.duration %}
+<span class="dy-pc-badge"><i class="fa-regular fa-clock"></i> {{ package.duration }}</span>
+{% endif %}
 
                         <div class="dy-pc-body">
 
