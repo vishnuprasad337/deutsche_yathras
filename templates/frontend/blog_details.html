@@ -389,18 +389,38 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 
 
 {% block extra_js %}
-<!-- Scroll reveal -->
+<!-- Scroll reveal (fixed: tall blocks like the article now always appear) -->
 <script>
 (function () {
     var items = document.querySelectorAll('.rv');
-    if (!items.length || !('IntersectionObserver' in window)) return;
+    if (!items.length) return;
+
+    // No observer support or reduced motion: just show everything.
+    if (!('IntersectionObserver' in window) ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        return;
+    }
+
     document.body.classList.add('rv-ready');
+
     var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-            if (en.isIntersecting) en.target.classList.add('in'); else en.target.classList.remove('in');
+            if (en.isIntersecting) {
+                en.target.classList.add('in');
+                io.unobserve(en.target);   // reveal once, never hide again
+            }
         });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    }, {
+        threshold: 0,                       // ANY part visible triggers it (works for very tall blocks)
+        rootMargin: '0px 0px -60px 0px'
+    });
+
     items.forEach(function (el) { io.observe(el); });
+
+    // Safety net: if anything is still hidden after 1.5s, show it.
+    setTimeout(function () {
+        items.forEach(function (el) { el.classList.add('in'); });
+    }, 1500);
 })();
 </script>
 {% endblock %}
