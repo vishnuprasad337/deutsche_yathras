@@ -1,7 +1,9 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
 {% load image_tags %}
-{% block title %}Packages - Deutsche Yathras{% endblock %}
+{% block title %}Europe Tour Packages | Explore Europe with Expertly Planned Tours{% endblock %}
+
+{% block meta_description %}Explore Europe tour packages covering top destinations, scenic cities and unforgettable experiences. Find the right Europe holiday package for your trip.{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -55,8 +57,9 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
     color:#fff;font-size:13px;font-weight:600;letter-spacing:4px;text-transform:uppercase;}
 .dy-page-hero-eyebrow::after{content:"";position:absolute;left:50%;bottom:0;width:56px;height:2px;
     background:var(--dy-gold);transform:translateX(-50%);}
-.dy-page-hero-title{margin:0 0 18px;color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:900;
-    font-size:clamp(42px,6vw,88px);line-height:1.05;letter-spacing:-.025em;text-shadow:0 6px 24px rgba(0,0,0,.35);}
+/* H1 is longer now, so the size is smaller and the text balances over 2 lines */
+.dy-page-hero-title{max-width:1000px;margin:0 auto 22px;color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:900;
+    font-size:clamp(32px,4.6vw,68px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 6px 24px rgba(0,0,0,.35);}
 .dy-page-hero-title em{font-family:"Kaushan Script",cursive;font-style:normal;font-weight:400;color:var(--dy-coral);}
 .dy-crumbs{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:50px;
     background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
@@ -67,6 +70,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 @media(max-width:575px){
     .dy-page-hero{border-radius:0 0 28px 28px;}
     .dy-page-hero-content{padding-top:100px;}
+    .dy-page-hero-title{font-size:clamp(28px,8vw,36px);}
     .dy-crumbs{font-size:13px;padding:8px 18px;}
 }
 
@@ -280,6 +284,36 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
     .dy-pkgs::before,.dy-pkgs-plane{animation:none !important;}
     .dy-pkg-card,.dy-pkg-img,.dy-filter,.dy-btn,.dy-btn-ghost,.dy-pkg-enquire,.dy-pkg-book{transition:none !important;}
 }
+
+/* ==========================================
+   MATCH ABOUT + HOME PAGE PALETTE
+   Change only --dy-title-blue:
+   #046BF2 = home / about blue, #018ED2 = original blue
+========================================== */
+:root{
+    --dy-title-blue: #046BF2;
+    --dy-navy: var(--dy-title-blue);
+    --dy-blue: var(--dy-title-blue);
+}
+
+/* every title and blue text (same as the About page) */
+.dy-h2,
+.dy-eyebrow,
+.dy-pkg-empty h3{
+    color: var(--dy-title-blue) !important;
+}
+
+/* orange accent word stays orange */
+.dy-h2 .acc{
+    color: #f4813f !important;
+}
+
+/* filter pills + custom trip box use the same blue */
+.dy-filter{ color: var(--dy-title-blue); }
+.dy-filter:hover{ border-color: var(--dy-title-blue); color: var(--dy-title-blue); }
+.dy-filter.active{ background: var(--dy-title-blue); border-color: var(--dy-title-blue); color: #fff; }
+.dy-cta-box{ background: var(--dy-title-blue); }
+.dy-btn-ghost:hover{ color: var(--dy-title-blue); }
 </style>
 {% endblock %}
 
@@ -287,12 +321,12 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 {% block content %}
 
 <!-- ============ HERO IMAGE + TITLE ============ -->
-<section class="dy-page-hero" aria-label="Deutsche Yathras packages">
-    <img src="{% static 'frontend/hero.webp' %}" alt="Travel packages by Deutsche Yathras">
+<section class="dy-page-hero" aria-label="Deutsche Yathras Europe tour packages">
+    <img src="{% static 'frontend/hero.webp' %}" alt="Europe tour packages by Deutsche Yathras">
 
     <div class="dy-page-hero-content">
         <span class="dy-page-hero-eyebrow">Deutsche Yathras</span>
-        <h1 class="dy-page-hero-title">Our <em>Packages</em></h1>
+        <h1 class="dy-page-hero-title">Explore <em>Europe Tour Packages</em> for Your Next Holiday</h1>
         <nav class="dy-crumbs" aria-label="Breadcrumb">
             <a href="{% url 'home' %}">Home</a>
             <span aria-hidden="true">/</span>

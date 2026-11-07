@@ -1,7 +1,9 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
 {% load image_tags %}
-{% block title %}About Us - Deutsche Yathras{% endblock %}
+{% block title %}Tour Agency Germany | Deutsche Yathras{% endblock %}
+
+{% block meta_description %}Discover Deutsche Yathras, a tour agency in Germany offering Europe tours, group holidays, family trips and personalised travel packages.{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -818,6 +820,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 @media (max-width: 575px) {
 	.dy-pc { min-height: 470px; }
 }
+
 </style>
 {% endblock %}
 
@@ -843,60 +846,386 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 </section>
 
 
-<!-- ============ 1) ABOUT (only one about section) ============ -->
+<style>
+/* =========================================================
+   ABOUT — sticky left, scrolling right (self-contained)
+   ========================================================= */
+.dy-about{
+    --ab-ink:#0f3d36;          /* headings */
+    --ab-text:#5b6b73;         /* body */
+    --ab-orange:#f4813f;
+    --ab-blue:#2f7de1;
+    --ab-green:#1f9d6b;
+    --ab-purple:#7c5cd6;
+    --ab-line:rgba(15,61,54,.12);
+    --ab-card:rgba(255,255,255,.78);
+    padding:90px 0;
+    overflow:visible;
+}
+/* full-width container: removes the large side gaps */
+.dy-about .dy-wrap{
+    overflow:visible;
+    width:100%;
+    max-width:none !important;
+    margin:0 auto;
+    padding-left:clamp(16px,2.5vw,40px) !important;
+    padding-right:clamp(16px,2.5vw,40px) !important;
+}
+
+/* ---------- layout ---------- */
+.dy-about-layout{
+    display:grid;
+    grid-template-columns:5fr 7fr;
+    gap:48px;
+    align-items:start;               /* required for sticky */
+}
+.dy-about-left{
+    position:sticky;
+    top:var(--dy-sticky-top,110px);
+    align-self:start;
+}
+.dy-about-left .dy-eyebrow{
+    display:inline-block;
+    margin:0 0 14px;
+    padding:6px 14px;
+    font-size:14px;
+    font-weight:500;
+    color:var(--ab-orange);
+    background:rgba(244,129,63,.12);
+    border-radius:999px;
+}
+.dy-about-left .dy-h2{
+    margin:0 0 34px;
+    font-size:clamp(28px,3.2vw,42px);
+    line-height:1.2;
+    font-weight:500;
+    color:var(--ab-ink);
+}
+.dy-about-left .dy-h2 .acc{ color:var(--ab-orange); }
+.dy-title-icon{
+    width:.7em; height:.7em; margin-left:8px;
+    fill:none; stroke-width:2; vertical-align:-.05em;
+}
+
+/* ---------- photo collage ---------- */
+.dy-about-visual{
+    position:relative;
+    min-height:420px;
+    max-height:calc(100vh - var(--dy-sticky-top,110px) - 230px);
+}
+.dy-about-dots{
+    position:absolute; left:-18px; bottom:-18px;
+    width:120px; height:120px; z-index:0;
+    background-image:radial-gradient(var(--ab-orange) 2px,transparent 2.5px);
+    background-size:16px 16px;
+    opacity:.5;
+}
+.dy-about-img1,.dy-about-img2{
+    position:absolute; overflow:hidden;
+    border-radius:20px;
+    box-shadow:0 18px 40px rgba(15,61,54,.18);
+    border:6px solid #fff;
+}
+.dy-about-img1{ top:0; left:0; width:68%; aspect-ratio:4/5; z-index:1; }
+.dy-about-img2{ right:0; bottom:0; width:56%; aspect-ratio:1/1; z-index:2; }
+.dy-about-img1 .pic,.dy-about-img2 .pic{
+    width:100%; height:100%; object-fit:cover; display:block;
+}
+
+/* ---------- right column ---------- */
+.dy-about-content{
+    display:flex; flex-direction:column; gap:44px; min-width:0;
+}
+
+/* ---------- story points: vertical thread ---------- */
+.dy-about-story{
+    position:relative;
+    display:flex; flex-direction:column; gap:36px;
+    padding-left:0;
+}
+.dy-about-story::before{            /* the thread connecting the icons */
+    content:""; position:absolute;
+    left:27px; top:28px; bottom:28px; width:2px;
+    background:linear-gradient(var(--ab-orange),var(--ab-blue),var(--ab-green));
+    opacity:.35; border-radius:2px;
+}
+.dy-story-pt{
+    --c:var(--ab-orange);
+    position:relative;
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:24px;
+    align-items:start;
+}
+.dy-story-pt.is-orange{ --c:var(--ab-orange); }
+.dy-story-pt.is-blue  { --c:var(--ab-blue); }
+.dy-story-pt.is-green { --c:var(--ab-green); }
+
+.dy-story-pt-icon{
+    position:relative; z-index:1;
+    width:56px; height:56px;
+    display:grid; place-items:center;
+    border-radius:50%;
+    background:#fff;
+    color:var(--c);
+    font-size:22px;
+    border:2px solid var(--c);
+    box-shadow:0 0 0 6px rgba(255,255,255,.7);
+}
+.dy-story-pt-icon i{ font-size:22px; line-height:1; }
+
+.dy-story-pt-body{
+    background:var(--ab-card);
+    backdrop-filter:blur(6px);
+    border:1px solid var(--ab-line);
+    border-left:4px solid var(--c);
+    border-radius:16px;
+    padding:24px 26px;
+    box-shadow:0 10px 28px rgba(15,61,54,.07);
+}
+.dy-story-pt-body h3{
+    margin:0 0 10px;
+    font-size:21px; line-height:1.3; font-weight:500;
+    color:var(--ab-ink);
+}
+.dy-story-pt-body h3 .no{ display:none; }   /* content is not a sequence */
+.dy-story-pt-body p{
+    margin:0 0 16px;
+    font-size:15.5px; line-height:1.75;
+    color:var(--ab-text);
+    max-width:62ch;
+}
+
+/* tags -> pills */
+.dy-story-tags{
+    display:flex; flex-wrap:wrap; gap:8px;
+}
+.dy-story-tags span{
+    display:inline-block;
+    padding:5px 13px;
+    font-size:13px; line-height:1.4; font-weight:500;
+    color:var(--c);
+    background:color-mix(in srgb,var(--c) 11%,#fff);
+    border:1px solid color-mix(in srgb,var(--c) 28%,transparent);
+    border-radius:999px;
+}
+
+/* ---------- mission + vision ---------- */
+.dy-about-points{
+    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+}
+.dy-about-point{
+    display:flex; flex-direction:column; gap:14px;
+    padding:26px;
+    background:var(--ab-card);
+    border:1px solid var(--ab-line);
+    border-radius:16px;
+    box-shadow:0 10px 28px rgba(15,61,54,.07);
+}
+.dy-about-point-icon{
+    width:48px; height:48px; display:grid; place-items:center;
+    border-radius:12px; font-size:20px; color:#fff;
+}
+.dy-about-point-icon.is-orange{ background:var(--ab-orange); }
+.dy-about-point-icon.is-blue  { background:var(--ab-blue); }
+.dy-about-point h3{
+    margin:0 0 6px; font-size:19px; font-weight:500; color:var(--ab-ink);
+}
+.dy-about-point p{
+    margin:0; font-size:14.5px; line-height:1.7; color:var(--ab-text);
+}
+
+/* ---------- checklist ---------- */
+.dy-about-list{
+    list-style:none; margin:0; padding:0;
+    display:grid; gap:12px;
+}
+.dy-about-list li{
+    display:flex; align-items:flex-start; gap:12px;
+    font-size:15.5px; line-height:1.6; color:var(--ab-ink);
+}
+.dy-about-list li i{
+    color:var(--ab-green); font-size:18px; margin-top:3px;
+}
+
+/* ---------- button ---------- */
+.dy-about-content .dy-btn{
+    align-self:flex-start;
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 28px;
+    font-size:16px; font-weight:500; text-decoration:none;
+    color:#fff; background:var(--ab-orange);
+    border-radius:999px;
+    box-shadow:0 10px 24px rgba(244,129,63,.35);
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+.dy-about-content .dy-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 28px rgba(244,129,63,.4);
+}
+.dy-about-content .dy-btn:focus-visible{
+    outline:3px solid var(--ab-ink); outline-offset:3px;
+}
+
+/* ---------- stats bar ---------- */
+.dy-about-stats{
+    margin-top:64px;
+    display:grid; grid-template-columns:repeat(4,1fr);
+    background:#fff;
+    border:1px solid var(--ab-line);
+    border-radius:18px;
+    box-shadow:0 14px 34px rgba(15,61,54,.08);
+    overflow:hidden;
+}
+.dy-about-stat{
+    display:flex; align-items:center; gap:14px;
+    padding:22px 24px;
+    border-right:1px solid var(--ab-line);
+}
+.dy-about-stat:last-child{ border-right:0; }
+.dy-about-stat i{ font-size:26px; }
+.dy-about-stat strong{
+    display:block; font-size:16px; font-weight:500; color:var(--ab-ink);
+}
+.dy-about-stat small{ font-size:13px; color:var(--ab-text); }
+.dy-about-stat .c-blue  { color:var(--ab-blue); }
+.dy-about-stat .c-green { color:var(--ab-green); }
+.dy-about-stat .c-orange{ color:var(--ab-orange); }
+.dy-about-stat .c-purple{ color:var(--ab-purple); }
+
+/* ---------- Mission / Vision icon fix ---------- */
+.dy-about .dy-about-point .dy-about-point-icon{
+    width:52px; height:52px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:14px; flex-shrink:0;
+    opacity:1; filter:none;
+}
+.dy-about .dy-about-point .dy-about-point-icon.is-orange{ background:#f4813f !important; }
+.dy-about .dy-about-point .dy-about-point-icon.is-blue  { background:#2f7de1 !important; }
+.dy-about .dy-about-point .dy-about-point-icon i{
+    display:inline-block !important;
+    font-size:22px !important;
+    line-height:1 !important;
+    color:#fff !important;
+    opacity:1 !important;
+    background:none !important;
+    -webkit-text-fill-color:#fff !important;
+}
+.dy-about .dy-about-point .dy-about-point-icon i.fa-solid{
+    font-family:"Font Awesome 6 Free" !important;   /* use "Font Awesome 5 Free" if your site loads FA5 */
+    font-weight:900 !important;
+}
+.dy-about .dy-about-point h3{ color:var(--ab-ink) !important; }
+
+/* ---------- responsive ---------- */
+@media (max-width:991px){
+    .dy-about{ padding:60px 0; }
+    .dy-about-layout{ grid-template-columns:1fr; gap:44px; }
+    .dy-about-left{ position:static; }
+    .dy-about-visual{ max-height:none; min-height:380px; }
+    .dy-about-stats{ grid-template-columns:repeat(2,1fr); }
+    .dy-about-stat:nth-child(2){ border-right:0; }
+    .dy-about-stat:nth-child(-n+2){ border-bottom:1px solid var(--ab-line); }
+}
+@media (max-width:600px){
+    .dy-about-story::before{ display:none; }
+    .dy-story-pt{ grid-template-columns:1fr; gap:12px; }
+    .dy-story-pt-icon{ width:46px; height:46px; box-shadow:none; }
+    .dy-story-pt-body{ padding:20px; }
+    .dy-about-points{ grid-template-columns:1fr; }
+    .dy-about-visual{ min-height:340px; }
+}
+@media (max-width:420px){
+    .dy-about-stats{ grid-template-columns:1fr; }
+    .dy-about-stat{ border-right:0; border-bottom:1px solid var(--ab-line); }
+    .dy-about-stat:last-child{ border-bottom:0; }
+}
+</style>
+
 <section class="dy-about" id="about">
     <div class="dy-wrap">
 
         <div class="dy-about-layout">
 
-            <!-- LEFT: photo collage -->
-            <div class="dy-about-visual">
-                <span class="dy-about-dots" aria-hidden="true"></span>
-
-                <div class="dy-about-img1">
-                    <img class="pic" src="{% static 'frontend/assets/images/about/image-1.webp' %}" alt="Explore beautiful travel destinations" loading="lazy" decoding="async">
-                </div>
-                <div class="dy-about-img2">
-                    <img class="pic" src="{% static 'frontend/assets/images/about/image-2.webp' %}" alt="Unforgettable holiday experiences" loading="lazy" decoding="async">
-                </div>
-
-            </div>
-
-            <!-- RIGHT: content -->
-            <div class="dy-about-content">
-                <span class="dy-eyebrow">About Deutsche Yathras</span>
-                <h2 class="dy-h2">Your Trusted Partner for
-                    <span class="acc">Unforgettable Travel<svg class="dy-title-icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke:#f4813f"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.8 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.2 0 5.2 3.1 4 6.3C19 15.6 12 20 12 20z"/></svg></span>
+            <!-- LEFT: sticky heading + photos -->
+            <div class="dy-about-left">
+                <h1 class="dy-eyebrow">About Deutsche Yathras</h1>
+                <h2 class="dy-h2">Your Trusted Tour Agency in Germany for
+                    <span class="acc">Exploring Europe<svg class="dy-title-icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke:#f4813f"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.8 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.2 0 5.2 3.1 4 6.3C19 15.6 12 20 12 20z"/></svg></span>
                 </h2>
 
-                <p class="lead">
-                    At Deutsche Yathras, we believe travel is about discovering cultures, creating
-                    lasting memories and experiencing the world in extraordinary ways. From curated
-                    holiday packages to personalised planning and visa assistance, we make every
-                    journey seamless, comfortable and memorable.
-                </p>
+                <div class="dy-about-visual">
+                    <span class="dy-about-dots" aria-hidden="true"></span>
+                    <div class="dy-about-img1">
+                        <img class="pic" src="{% static 'frontend/assets/images/about/image-1.webp' %}" alt="Travellers exploring a European destination" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dy-about-img2">
+                        <img class="pic" src="{% static 'frontend/assets/images/about/image-2.webp' %}" alt="Group holiday experience in Europe" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: scrolling content -->
+            <div class="dy-about-content">
+
+                <div class="dy-about-story">
+
+                    <article class="dy-story-pt is-orange">
+                        <span class="dy-story-pt-icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></span>
+                        <div class="dy-story-pt-body">
+                            <h3><span class="no">01</span> Travel That Makes Sense</h3>
+                            <p>Travel is better when the plans make sense for the people taking the trip. At Deutsche Yathras, we organise travel experiences for Indian travellers living in Germany and across Europe, helping them discover new destinations and enjoy time away with family, friends and fellow travellers.</p>
+                            <div class="dy-story-tags">
+                                <span>Family</span><span>Friends</span><span>Fellow Travellers</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dy-story-pt is-blue">
+                        <span class="dy-story-pt-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                        <div class="dy-story-pt-body">
+                            <h3><span class="no">02</span> Based in Landstuhl, Germany</h3>
+                            <p>Deutsche Yathras is a travel and tour company offering European group tours, comfortable bus and coach trips, family holidays, romantic couple getaways and personalised private travel arrangements. We also organise selected motorcycle adventures for travellers who prefer a different way to explore.</p>
+                            <div class="dy-story-tags">
+                                <span>Group Tours</span><span>Bus &amp; Coach</span><span>Family Holidays</span><span>Couple Getaways</span><span>Private Trips</span><span>Motorcycle Adventures</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dy-story-pt is-green">
+                        <span class="dy-story-pt-icon" aria-hidden="true"><i class="fa-solid fa-handshake-angle"></i></span>
+                        <div class="dy-story-pt-body">
+                            <h3><span class="no">03</span> Two Years of Bringing People Together</h3>
+                            <p>For the past two years, our focus has been on bringing people together through travel. Some travellers want to spend a few days discovering a European city. Others prefer a longer holiday with family or a private trip planned around their own dates. We take the time to understand those plans and help arrange a suitable travel experience.</p>
+                            <div class="dy-story-tags">
+                                <span>City Breaks</span><span>Longer Holidays</span><span>Your Own Dates</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
 
                 <div class="dy-about-points">
                     <div class="dy-about-point">
                         <span class="dy-about-point-icon is-orange" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
                         <div>
                             <h3>Our Mission</h3>
-                            <p>To craft personalised, seamless and unforgettable journeys that inspire discovery and lifelong memories.</p>
+                            <p>To bring people together through travel by organising enjoyable, comfortable and memorable European journeys for Indian travellers living in Germany and across Europe.</p>
                         </div>
                     </div>
                     <div class="dy-about-point">
                         <span class="dy-about-point-icon is-blue" aria-hidden="true"><i class="fa-solid fa-mountain-sun"></i></span>
                         <div>
                             <h3>Our Vision</h3>
-                            <p>To become a globally trusted travel house defined by authenticity, outstanding service and lasting trust.</p>
+                            <p>To become a trusted travel and tour company in Germany, known for bringing communities together and creating meaningful travel experiences across Europe.</p>
                         </div>
                     </div>
                 </div>
 
                 <ul class="dy-about-list">
-                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Tailor-Made Holiday Packages for Every Traveller</li>
-                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Expert Visa Guidance and Complete Travel Assistance</li>
-                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Seamless Bookings and Personalised Customer Support</li>
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>European Group Tours and Comfortable Bus &amp; Coach Trips</li>
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Family Holidays and Romantic Couple Getaways</li>
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Personalised Private Trips and Selected Motorcycle Adventures</li>
                 </ul>
 
                 <a href="{% url 'contact' %}" class="dy-btn">Plan Your Journey <i class="fa-solid fa-arrow-right"></i></a>
@@ -906,27 +1235,1010 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
         <!-- STATS BAR -->
         <div class="dy-about-stats">
             <div class="dy-about-stat">
-                <i class="fa-solid fa-earth-europe c-blue" aria-hidden="true"></i>
-                <div><strong>Global</strong><small>Travel Destinations</small></div>
+                <i class="fa-solid fa-bus c-blue" aria-hidden="true"></i>
+                <div><strong>Bus &amp; Coach</strong><small>European Tours</small></div>
             </div>
             <div class="dy-about-stat">
-                <i class="fa-solid fa-suitcase-rolling c-green" aria-hidden="true"></i>
-                <div><strong>Custom</strong><small>Holiday Packages</small></div>
+                <i class="fa-solid fa-people-group c-green" aria-hidden="true"></i>
+                <div><strong>Group</strong><small>&amp; Family Holidays</small></div>
             </div>
             <div class="dy-about-stat">
-                <i class="fa-solid fa-passport c-orange" aria-hidden="true"></i>
-                <div><strong>Visa</strong><small>Guidance &amp; Assistance</small></div>
+                <i class="fa-solid fa-route c-orange" aria-hidden="true"></i>
+                <div><strong>Private</strong><small>Personalised Trips</small></div>
             </div>
             <div class="dy-about-stat">
-                <i class="fa-solid fa-headset c-purple" aria-hidden="true"></i>
-                <div><strong>24/7</strong><small>Customer Support</small></div>
+                <i class="fa-regular fa-heart c-purple" aria-hidden="true"></i>
+                <div><strong>Couple</strong><small>Getaways</small></div>
             </div>
         </div>
 
     </div>
 </section>
 
+<script>
+/* Sets sticky offset from the real header height (change 'header' if your selector differs) */
+(function () {
+    var header = document.querySelector('header');
+    if (!header) return;
+    function setOffset() {
+        var h = header.getBoundingClientRect().height;
+        document.documentElement.style.setProperty('--dy-sticky-top', (h + 24) + 'px');
+    }
+    setOffset();
+    window.addEventListener('resize', setOffset);
+})();
+</script>
+<!-- ==========================================
+     WHO WE ARE (after Destinations) - STICKY LEFT, FULL WIDTH
+========================================== -->
 
+<style>
+.dy-who {
+    --who-blue: var(--dy-title-blue, #046BF2);
+    --who-deep: #0a3fb0;
+    --who-orange: #f4813f;
+    --who-ink: #31405c;
+    --who-top: 112px;                           /* gap under the fixed navbar */
+    --who-gutter: clamp(16px, 4vw, 72px);       /* even space on left and right */
+
+    position: relative;
+    isolation: isolate;
+    overflow: clip;                             /* clip (not hidden) so sticky works */
+    padding: 70px 0 80px;
+    background:
+        radial-gradient(45% 28% at 10% 30%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
+        radial-gradient(38% 28% at 96% 70%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%),
+        #e8f6ff;
+}
+
+/* faint dot grid, fades at top and bottom so the edges blend */
+.dy-who::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(4, 107, 242, .13) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.dy-who *,
+.dy-who *::before,
+.dy-who *::after {
+    box-sizing: border-box;
+}
+
+/* FULL WIDTH: fluid wrapper with an even gutter on both sides */
+.dy-who-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 32px;
+    width: calc(100% - (var(--who-gutter) * 2));
+    max-width: 1840px;          /* only stops it stretching on ultra-wide monitors */
+    margin: 0 auto;
+}
+
+/* ==========================================
+   LEFT: STICKY (heading card + photo)
+========================================== */
+
+.dy-who-left {
+    position: sticky;
+    top: var(--who-top);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: calc(100vh - var(--who-top) - 28px);
+    min-height: 520px;
+    max-height: 820px;
+}
+
+/* heading card */
+.dy-who-head {
+    flex: none;
+    padding: 0 4px;             /* no white card: heading sits on the section background */
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+.dy-who-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 6px;
+    color: #3c4f73;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.dy-who-kicker::after {
+    content: "";
+    width: 48px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #f5b301 45%, rgba(11, 36, 87, .25) 45%);
+}
+
+html body .dy-who-title:not(#dy) {
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    font-size: var(--dy-title-size, clamp(28px, 2.8vw, 46px)) !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0 !important;
+    color: var(--dy-title-blue, #046BF2) !important;
+}
+
+html body .dy-who-title:not(#dy) span {
+    color: #f4813f !important;
+}
+
+/* scroll progress (4 segments, click to jump) */
+.dy-who-prog {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dy-who-prog button {
+    flex: 1;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(4, 107, 242, .16);
+    cursor: pointer;
+    transition: background .35s ease, flex .35s ease;
+}
+
+.dy-who-prog button.is-on {
+    flex: 2.2;
+    background: var(--who-orange);
+}
+
+.dy-who-prog button:focus-visible {
+    outline: 3px solid #f5a623;
+    outline-offset: 3px;
+}
+
+.dy-who-prog-count {
+    flex: none;
+    margin-left: 6px;
+    color: var(--who-blue);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    white-space: nowrap;
+}
+
+/* photo card (fills the rest of the screen height) */
+.dy-who-photo {
+    position: relative;
+    flex: 1;
+    min-height: 200px;
+}
+
+.dy-who-photo-img {
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #cfe6f6;
+    box-shadow: 0 22px 50px rgba(20, 48, 94, .2);
+}
+
+.dy-who-photo-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.dy-who-photo:hover .dy-who-photo-img img {
+    transform: scale(1.06);
+}
+
+.dy-who-photo-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 26, 54, .55) 0%, rgba(10, 26, 54, 0) 50%);
+    pointer-events: none;
+}
+
+/* glass location badge */
+.dy-who-badge {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 18px 11px 11px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .84);
+    border: 1px solid rgba(255, 255, 255, .9);
+    -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(10, 26, 54, .2);
+}
+
+.dy-who-badge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--who-orange);
+    color: #ffffff;
+    font-size: 17px;
+}
+
+.dy-who-badge strong {
+    display: block;
+    color: var(--who-blue);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dy-who-badge small {
+    display: block;
+    margin-top: 2px;
+    color: #5b6b85;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+/* small round photo on the corner */
+.dy-who-mini {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 3;
+    width: 92px;
+    aspect-ratio: 1 / 1;
+    border: 5px solid #ffffff;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #cfe6f6;
+    box-shadow: 0 14px 30px rgba(20, 48, 94, .28);
+    animation: dyWhoFloat 6s ease-in-out infinite;
+}
+
+.dy-who-mini img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes dyWhoFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+/* ==========================================
+   RIGHT: SCROLLING CARDS
+========================================== */
+
+.dy-who-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.dy-who-b {
+    position: relative;
+    padding: 30px 32px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .86);
+    border: 1px solid #ffffff;
+    box-shadow: 0 14px 40px rgba(20, 48, 94, .08);
+    -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+    transition: transform .4s ease, box-shadow .4s ease, opacity .5s ease;
+}
+
+.dy-who-b:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 26px 56px rgba(20, 48, 94, .15);
+}
+
+/* big faded number */
+.dy-who-b::after {
+    content: attr(data-no);
+    position: absolute;
+    top: 14px;
+    right: 24px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(4, 107, 242, .08);
+    pointer-events: none;
+}
+
+.dy-who-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 6px 16px 6px 6px;
+    border-radius: 50px;
+    background: #eaf2ff;
+    color: var(--who-blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.dy-who-tag b {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 50px;
+    background: var(--who-orange);
+    color: #ffffff;
+    font-size: 11px;
+    letter-spacing: 0;
+}
+
+.dy-who .dy-who-b p {
+    margin: 0;
+    color: var(--who-ink);
+    font-size: clamp(15px, 1.05vw, 17px);
+    line-height: 1.8;
+}
+
+/* 01: blue gradient */
+.dy-who-b.is-blue {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--who-blue) 0%, var(--who-deep) 100%);
+    box-shadow: 0 22px 50px rgba(4, 107, 242, .3);
+    overflow: hidden;
+}
+
+.dy-who-b.is-blue::after {
+    color: rgba(255, 255, 255, .14);
+}
+
+.dy-who-b.is-blue::before {
+    content: "";
+    position: absolute;
+    left: -60px;
+    bottom: -80px;
+    width: 220px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    pointer-events: none;
+}
+
+.dy-who-b.is-blue .dy-who-tag {
+    background: rgba(255, 255, 255, .18);
+    color: #ffffff;
+}
+
+.dy-who .dy-who-b.is-blue p {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    font-size: clamp(18px, 1.45vw, 22px);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* 03: services (2 x 2) */
+.dy-who .dy-who-b.is-serv > p {
+    margin-bottom: 18px;
+}
+
+.dy-who-services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dy-who-services li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: #f1f8ff;
+    color: var(--who-blue);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: background .35s ease, color .35s ease, transform .35s ease;
+}
+
+.dy-who-services li i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fde3d3;
+    color: var(--who-orange);
+    font-size: 17px;
+    transition: background .35s ease, color .35s ease;
+}
+
+.dy-who-services li:hover {
+    background: var(--who-blue);
+    color: #ffffff;
+    transform: translateY(-4px);
+}
+
+.dy-who-services li:hover i {
+    background: #ffffff;
+    color: var(--who-blue);
+}
+
+/* 04: approach + steps */
+.dy-who-b.is-appr {
+    background: linear-gradient(135deg, #ffffff 0%, #eaf3ff 100%);
+}
+
+.dy-who .dy-who-b.is-appr > p {
+    margin-bottom: 24px;
+}
+
+.dy-who .dy-who-b.is-appr > p strong {
+    color: var(--who-blue);
+    font-weight: 700;
+}
+
+.dy-who-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dy-who-steps li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dy-who-steps .no {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: var(--who-blue);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(4, 107, 242, .3);
+    transition: background .35s ease, transform .35s ease;
+}
+
+.dy-who-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 58px;
+    right: -14px;
+    border-top: 2px dashed rgba(4, 107, 242, .35);
+}
+
+.dy-who-steps li:hover .no {
+    background: var(--who-orange);
+    transform: scale(1.08);
+}
+
+.dy-who-steps strong {
+    color: var(--who-blue);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dy-who-steps small {
+    color: #5b6b85;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* CTA */
+.dy-who-b.is-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 28px;
+    overflow: hidden;
+    border-color: transparent;
+    background: linear-gradient(135deg, #f4813f 0%, #ff9d5c 100%);
+    box-shadow: 0 20px 44px rgba(244, 129, 63, .36);
+}
+
+.dy-who-b.is-cta::after {
+    content: "";
+    position: absolute;
+    right: -50px;
+    top: -60px;
+    width: 190px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .15);
+    font-size: 0;
+}
+
+.dy-who-cta-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dy-who-cta-plane {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .22);
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.dy-who-cta-plane i {
+    transform: rotate(-20deg);
+}
+
+.dy-who .dy-who-b.is-cta h3 {
+    margin: 0 0 4px;
+    color: #ffffff;
+    font-size: clamp(20px, 1.6vw, 24px);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.dy-who .dy-who-b.is-cta p {
+    color: rgba(255, 255, 255, .92);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.dy-who-cta-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+}
+
+.dy-who-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    border-radius: 50px;
+    background: #ffffff;
+    color: var(--who-orange);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .14);
+    transition: transform .3s ease, background .3s ease, color .3s ease;
+}
+
+.dy-who-cta-btn i {
+    transition: transform .3s ease;
+}
+
+.dy-who-cta-btn:hover {
+    background: #14305e;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.dy-who-cta-btn:hover i {
+    transform: translateX(5px);
+}
+
+.dy-who-cta-link {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.dy-who-cta-link:hover {
+    color: #14305e;
+}
+
+.dy-who a:focus-visible {
+    outline: 3px solid #f5a623;
+    outline-offset: 3px;
+}
+
+/* ---------- SCROLL REVEAL (right cards, only when JS runs) ---------- */
+
+.dy-who.is-ready .dy-who-b {
+    opacity: 0;
+    translate: 0 40px;
+    transition:
+        opacity .8s ease,
+        translate .9s cubic-bezier(.22, 1, .36, 1),
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+.dy-who.is-ready .dy-who-b.is-in {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* ---------- LARGE SCREENS: a bit more breathing room ---------- */
+
+@media (min-width: 1600px) {
+    .dy-who-wrap { gap: 40px; }
+    .dy-who-b { padding: 36px 40px; }
+}
+
+/* ---------- SMALLER LAPTOPS ---------- */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .dy-who-wrap { gap: 20px; }
+    .dy-who-b { padding: 24px 24px; }
+    .dy-who-services { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 992px) and (max-height: 760px) {
+    .dy-who-title { margin-bottom: 8px !important; }
+}
+
+/* ---------- TABLET + PHONE: no sticky, stacked ---------- */
+
+@media (max-width: 991px) {
+    .dy-who {
+        padding: 55px 0 65px;
+    }
+
+    .dy-who-wrap {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .dy-who-left {
+        position: relative;
+        top: auto;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .dy-who-photo {
+        flex: none;
+        height: 380px;
+    }
+
+    .dy-who-prog {
+        display: none;
+    }
+}
+
+@media (max-width: 575px) {
+    .dy-who {
+        padding: 45px 0 55px;
+        --who-gutter: 16px;
+    }
+
+    .dy-who-b {
+        padding: 22px 20px;
+        border-radius: 24px;
+    }
+
+    .dy-who-photo {
+        height: 300px;
+    }
+
+    .dy-who-photo-img {
+        border-radius: 24px;
+    }
+
+    .dy-who-mini {
+        width: 70px;
+        border-width: 4px;
+    }
+
+    .dy-who-services {
+        grid-template-columns: 1fr;
+    }
+
+    .dy-who-steps {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .dy-who-steps li {
+        padding-left: 62px;
+    }
+
+    .dy-who-steps .no {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+    }
+
+    .dy-who-steps li:not(:last-child)::after {
+        top: 50px;
+        left: 22px;
+        right: auto;
+        bottom: -18px;
+        border-top: 0;
+        border-left: 2px dashed rgba(4, 107, 242, .35);
+    }
+
+    .dy-who-b::after {
+        font-size: 48px;
+    }
+
+    .dy-who-b.is-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dy-who-mini {
+        animation: none;
+    }
+
+    .dy-who.is-ready .dy-who-b {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+
+    .dy-who-prog button,
+    .dy-who-b {
+        transition: none;
+    }
+}
+</style>
+
+
+<section class="dy-who" id="who-we-are">
+    <div class="dy-who-wrap">
+
+        <!-- LEFT: STICKY -->
+        <div class="dy-who-left">
+
+            <div class="dy-who-head">
+                <span class="dy-who-kicker">WHO WE ARE</span>
+                <h2 class="dy-who-title">
+                    A Germany-Based Travel Company with a
+                    <span>Personal Approach</span>
+                </h2>
+
+                <div class="dy-who-prog" id="dyWhoProg">
+                    <button type="button" class="is-on" aria-label="Our idea"></button>
+                    <button type="button" aria-label="Why it matters"></button>
+                    <button type="button" aria-label="What we offer"></button>
+                    <button type="button" aria-label="How we work"></button>
+                    <span class="dy-who-prog-count" id="dyWhoCount">01 / 04</span>
+                </div>
+            </div>
+
+            <div class="dy-who-photo">
+                <div class="dy-who-photo-img">
+                    <img src="{% static 'frontend/a1.avif' %}"
+                         alt="Travellers enjoying a trip in Europe"
+                         loading="lazy">
+                </div>
+
+                <div class="dy-who-mini">
+                    <img src="{% static 'frontend/a2.jpg' %}"
+                         alt="Group holiday with fellow travellers"
+                         loading="lazy">
+                </div>
+
+                <div class="dy-who-badge">
+                    <span class="dy-who-badge-icon" aria-hidden="true">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                    <span>
+                        <strong>Landstuhl, Germany</strong>
+                        <small>Our business base</small>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: SCROLLING CARDS -->
+        <div class="dy-who-right">
+
+            <!-- 01 -->
+            <div class="dy-who-b is-blue" data-step="0" data-no="01">
+                <span class="dy-who-tag"><b>01</b> Our idea</span>
+                <p>
+                    Deutsche Yathras started with a simple idea: make it easier for
+                    people living in Germany and other parts of Europe to travel
+                    together and experience new places.
+                </p>
+            </div>
+
+            <!-- 02 -->
+            <div class="dy-who-b" data-step="1" data-no="02">
+                <span class="dy-who-tag"><b>02</b> Why it matters</span>
+                <p>
+                    For many Indian families and communities living abroad, a holiday
+                    is a chance to reconnect. It might mean spending a weekend away
+                    with friends, planning a family vacation during a holiday break or
+                    joining a group of fellow travellers for a European tour. These
+                    trips create opportunities to meet people, share experiences and
+                    make memories outside everyday routines.
+                </p>
+            </div>
+
+            <!-- 03 -->
+            <div class="dy-who-b is-serv" data-step="2" data-no="03">
+                <span class="dy-who-tag"><b>03</b> What we offer</span>
+                <p>
+                    As a Germany-based tour agency, we understand the importance of
+                    having travel arrangements that suit your dates, group size and
+                    preferences. Our services include:
+                </p>
+                <ul class="dy-who-services">
+                    <li><i class="fa-solid fa-users" aria-hidden="true"></i> Organised Group Holidays</li>
+                    <li><i class="fa-solid fa-bus" aria-hidden="true"></i> Coach Tours</li>
+                    <li><i class="fa-solid fa-heart" aria-hidden="true"></i> Couple Getaways</li>
+                    <li><i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i> Customised Private Trips</li>
+                </ul>
+            </div>
+
+            <!-- 04 -->
+            <div class="dy-who-b is-appr" data-step="3" data-no="04">
+                <span class="dy-who-tag"><b>04</b> How we work</span>
+                <p>
+                    <strong>Our approach is straightforward.</strong>
+                    We listen to what you have in mind, discuss the available
+                    arrangements and help you plan the trip around your requirements.
+                </p>
+                <ol class="dy-who-steps">
+                    <li>
+                        <span class="no">1</span>
+                        <strong>We Listen</strong>
+                        <small>to what you have in mind</small>
+                    </li>
+                    <li>
+                        <span class="no">2</span>
+                        <strong>We Discuss</strong>
+                        <small>the available arrangements</small>
+                    </li>
+                    <li>
+                        <span class="no">3</span>
+                        <strong>We Plan</strong>
+                        <small>the trip around your requirements</small>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- CTA -->
+            <div class="dy-who-b is-cta" data-no="">
+                <div class="dy-who-cta-text">
+                    <span class="dy-who-cta-plane" aria-hidden="true">
+                        <i class="fa-solid fa-plane"></i>
+                    </span>
+                    <div>
+                        <h3>Ready to plan your trip?</h3>
+                        <p>Tell us your dates, group size and preferences.</p>
+                    </div>
+                </div>
+                <div class="dy-who-cta-actions">
+                    <a href="{% url 'contact' %}" class="dy-who-cta-btn">
+                        Plan Your Trip <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="{% url 'packages' %}" class="dy-who-cta-link">View Packages</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var section = document.getElementById("who-we-are");
+    if (!section) return;
+
+    var blocks = Array.prototype.slice.call(section.querySelectorAll(".dy-who-b"));
+    var steps  = Array.prototype.slice.call(section.querySelectorAll(".dy-who-b[data-step]"));
+    var segs   = Array.prototype.slice.call(section.querySelectorAll("#dyWhoProg button"));
+    var count  = document.getElementById("dyWhoCount");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    /* ---------- reveal the cards as they come in ---------- */
+    if (!reduce) {
+        section.classList.add("is-ready");
+
+        var reveal = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-in");
+                    reveal.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        blocks.forEach(function (el) { reveal.observe(el); });
+    }
+
+    /* ---------- progress bar follows the card in the middle of the screen ---------- */
+    function setActive(i) {
+        segs.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
+        if (count) count.textContent = "0" + (i + 1) + " / 0" + steps.length;
+    }
+
+    var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                setActive(parseInt(entry.target.getAttribute("data-step"), 10));
+            }
+        });
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+
+    steps.forEach(function (el) { spy.observe(el); });
+
+    /* ---------- click a segment to jump to that card ---------- */
+    segs.forEach(function (seg, i) {
+        seg.addEventListener("click", function () {
+            if (steps[i]) {
+                steps[i].scrollIntoView({
+                    behavior: reduce ? "auto" : "smooth",
+                    block: "center"
+                });
+            }
+        });
+    });
+});
+</script>
+<!-- END WHO WE ARE -->
 <!-- ==================== SERVICES: HTML ==================== -->
 <section class="dy-sv" id="services">
     <div class="dy-sv-track" id="dySvTrack">
@@ -1628,7 +2940,691 @@ document.addEventListener('click', function (e) {
     if (t) t.textContent = name;
 });
 </script>
+{% load static %}
 
+<!-- ==========================================================
+     WHY DEUTSCHE YATHRAS  (Why Choose Us)
+     Needs in static/frontend/ :  hot-air-balloons.png, traveler.png
+     Needs Font Awesome on the page (already in your base template)
+========================================================== -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800;900&family=Kaushan+Script&display=swap');
+
+/* ---------- shared tokens ---------- */
+:root{
+    --dy-title-blue: #046BF2;
+    --dy-body-font: "DM Sans", -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+/* ==========================================
+   SECTION
+========================================== */
+.dy-why{
+    --why-navy: var(--dy-title-blue);
+    --why-orange: #f4813f;
+    --why-ink: #31405c;
+
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 90px 0 190px;
+    min-height: clamp(660px, 52vw, 880px);
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #bfe3f7;
+    background-image: url("{% static 'frontend/hot-air-balloons.png' %}");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+}
+.dy-why *, .dy-why *::before, .dy-why *::after{ box-sizing: border-box; }
+
+/* LAYER 1: clouds + soft light wash for the text */
+.dy-why::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 500'%3E%3Cdefs%3E%3Cg id='c'%3E%3Crect y='20' width='160' height='30' rx='15'/%3E%3Ccircle cx='45' cy='22' r='25'/%3E%3Ccircle cx='85' cy='10' r='32'/%3E%3Ccircle cx='125' cy='24' r='22'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='white' opacity='.85'%3E%3Cuse href='%23c' transform='translate(30 150) scale(1.1)'/%3E%3Cuse href='%23c' transform='translate(470 110) scale(.8)'/%3E%3Cuse href='%23c' transform='translate(760 190) scale(1.2)'/%3E%3Cuse href='%23c' transform='translate(1130 125) scale(.9)'/%3E%3Cuse href='%23c' transform='translate(1400 200) scale(.7)'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(90deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.55) 62%, rgba(255,255,255,.35) 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center top, 0 0;
+    background-size: 100% auto, 100% 100%;
+}
+
+/* LAYER 2: cloud-shaped top edge (blends into the section above, #e8f6ff) */
+.dy-why::after{
+    content: "";
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 150px;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60'%3E%3Cg fill='%23e8f6ff'%3E%3Crect width='400' height='24'/%3E%3Ccircle cx='40' cy='24' r='28'/%3E%3Ccircle cx='115' cy='22' r='36'/%3E%3Ccircle cx='200' cy='24' r='26'/%3E%3Ccircle cx='280' cy='22' r='34'/%3E%3Ccircle cx='355' cy='24' r='28'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(to bottom, #e8f6ff 0%, rgba(232,246,255,.75) 35%, rgba(232,246,255,0) 100%);
+    background-repeat: repeat-x, no-repeat;
+    background-position: left bottom 90px, left top;
+    background-size: 400px 60px, 100% 150px;
+}
+
+/* LAYER 3: bottom blend into the section below (#e4f6fb) */
+.dy-why-bottom{
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 200px;
+    z-index: 3;
+    pointer-events: none;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 120' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M0 38 C200 -12 400 -12 600 28 S1000 78 1200 28 S1500 -12 1600 18'/%3E%3Cpath d='M0 54 C200 4 400 4 600 44 S1000 94 1200 44 S1500 4 1600 34'/%3E%3Cpath d='M0 70 C200 20 400 20 600 60 S1000 110 1200 60 S1500 20 1600 50'/%3E%3C/g%3E%3Cpath fill='%23e4f6fb' d='M0 88 C200 38 400 38 600 78 S1000 128 1200 78 S1500 38 1600 68 L1600 121 L0 121 Z'/%3E%3C/svg%3E"),
+        linear-gradient(to bottom, rgba(228,246,251,0) 0%, rgba(228,246,251,.70) 55%, #e4f6fb 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center bottom, left top;
+    background-size: 100% 120px, 100% 100%;
+}
+
+/* ---------- seated traveller ---------- */
+.dy-why-traveler{
+    position: absolute;
+    left: -1%;
+    bottom: 0;
+    width: clamp(320px, 38vw, 740px);
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ---------- layout ---------- */
+.dy-why-container{
+    position: relative;
+    z-index: 3;
+    width: min(1400px, calc(100% - 48px));
+    margin: 0 auto;
+}
+.dy-why-layout{
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 30px;
+    align-items: start;
+}
+.dy-why-spacer{ min-height: 1px; }
+.dy-why-panel{ margin: 0; padding: 0; max-width: 640px; }
+
+@media (min-width: 992px){
+    .dy-why .dy-why-panel{ max-width: 900px; width: 100%; }
+}
+@media (min-width: 1200px){
+    .dy-why-layout{ grid-template-columns: .76fr 1.24fr; }
+}
+
+/* ---------- eyebrow ---------- */
+.dy-why-eyebrow{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+    color: #3d6fb7;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.dy-why-eyebrow::before,
+.dy-why-eyebrow::after{
+    content: "";
+    flex: 1;
+    max-width: 90px;
+    height: 1px;
+    background: rgba(61,111,183,.55);
+}
+
+/* ---------- title ---------- */
+.dy-why .dy-why-title{
+    margin: 0 0 22px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(28px, 2.8vw, 46px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0;
+    color: var(--dy-title-blue);
+}
+.dy-why .dy-why-title .dy-why-accent{
+    display: block;
+    position: relative;
+    width: fit-content;
+    padding-bottom: .16em;
+    color: var(--why-orange);
+}
+/* orange swoosh under "Our Passion" */
+.dy-why .dy-why-title .dy-why-accent::before{
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: .16em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M2 10 C40 2 90 14 150 6 S250 4 298 9' fill='none' stroke='%23f5a623' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+/* small heart icon after the title */
+.dy-title-icon{
+    display: inline-block;
+    width: .5em;
+    height: .5em;
+    margin-left: .2em;
+    vertical-align: .05em;
+    fill: none;
+    stroke: var(--dy-title-blue);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+/* ---------- intro paragraphs ---------- */
+.dy-why .dy-why-intro{
+    max-width: 640px;
+    margin: 0 0 28px;
+    color: var(--why-ink);
+    font-family: var(--dy-body-font);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+.dy-why .dy-why-intro:last-of-type{ margin-bottom: 28px; }
+
+/* ==========================================
+   SIX REASON CARDS (3 columns x 2 rows)
+   icon on top, title, then text
+========================================== */
+.dy-why .dy-why-points{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 34px;
+    counter-reset: why;
+}
+
+.dy-why .dy-why-point{
+    --card: #f4813f;                         /* hover colour (orange) */
+    counter-increment: why;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    height: 100%;
+    padding: 22px 20px 24px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 14px;
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(255,255,255,.95);
+    box-shadow: 0 10px 26px rgba(20,48,94,.10);
+    cursor: default;
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+.dy-why .dy-why-point:nth-child(even){ --card: var(--dy-title-blue); }   /* 2nd, 4th, 6th = blue */
+
+/* colour fill: thin bar at rest, fills the whole card on hover */
+.dy-why .dy-why-point::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 5px;
+    z-index: -1;
+    background: var(--card);
+    transition: height .45s cubic-bezier(.22,.8,.3,1);
+}
+.dy-why .dy-why-point:hover::before{ height: 100%; }
+.dy-why .dy-why-point:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(20,48,94,.22);
+}
+
+/* faded number */
+.dy-why .dy-why-point::after{
+    content: counter(why, decimal-leading-zero);
+    position: absolute;
+    top: 8px; right: 14px;
+    z-index: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(20,48,94,.08);
+    pointer-events: none;
+    transition: color .4s ease;
+}
+.dy-why .dy-why-point:hover::after{ color: rgba(255,255,255,.25); }
+
+/* icon */
+.dy-why .dy-why-point-icon{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 19px;
+    box-shadow: 0 6px 14px rgba(20,48,94,.10);
+    transition: background .4s ease, color .4s ease, transform .4s ease;
+}
+.dy-why .dy-why-point-icon.is-orange{ background: #fde3d3; color: #f4813f; }
+.dy-why .dy-why-point-icon.is-blue  { background: #d9e7fa; color: var(--dy-title-blue); }
+.dy-why .dy-why-point:hover .dy-why-point-icon{
+    background: #ffffff;
+    transform: rotate(-8deg) scale(1.06);
+}
+
+/* title (beside the icon) */
+.dy-why .dy-why-point h3{
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--dy-body-font);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--dy-title-blue);
+    transition: color .4s ease;
+}
+
+/* text (full width, under icon + title) */
+.dy-why .dy-why-point p{
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--dy-body-font);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #31405c;
+    transition: color .4s ease;
+}
+.dy-why .dy-why-point:hover h3,
+.dy-why .dy-why-point:hover p{ color: #ffffff; }
+
+/* ---------- button + "Explore the World" ---------- */
+.dy-why-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 26px;
+}
+.dy-why-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 17px 32px;
+    border-radius: 50px;
+    background: var(--why-orange);
+    color: #ffffff;
+    font-family: var(--dy-body-font);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 12px 26px rgba(244,129,63,.35);
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.dy-why-btn:hover{
+    background: #ea7330;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(244,129,63,.42);
+}
+.dy-why-btn i{ transition: transform .3s ease; }
+.dy-why-btn:hover i{ transform: translateX(5px); }
+
+.dy-why-explore{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #2a5aa8;
+}
+.dy-why-explore-text{
+    display: inline-block;
+    font-family: "Kaushan Script", cursive;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.15;
+    text-align: center;
+    transform: rotate(-8deg);
+}
+.dy-why-explore svg{ flex-shrink: 0; }
+
+/* ---------- stats bar (floating at the bottom) ---------- */
+.dy-why-stats{
+    position: absolute;
+    left: 37%;
+    right: 14%;
+    bottom: 64px;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: 60px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 18px 44px rgba(20,48,94,.18);
+    -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+}
+.dy-why-stat{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 10px;
+}
+.dy-why-stat + .dy-why-stat{ border-left: 1px solid rgba(20,48,94,.15); }
+.dy-why-stat-icon{ font-size: 26px; line-height: 1; }
+.dy-why-stat-icon.c-blue   { color: #3d6fb7; }
+.dy-why-stat-icon.c-green  { color: #3f9a5a; }
+.dy-why-stat-icon.c-orange { color: var(--why-orange); }
+.dy-why-stat-icon.c-purple { color: #6b4fc9; }
+.dy-why-stat strong{
+    display: block;
+    color: var(--why-navy);
+    font-size: clamp(20px, 1.7vw, 26px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+.dy-why-stat small{
+    display: block;
+    margin-top: 3px;
+    color: #4d5e78;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 1399px){
+    .dy-why-stats{ left: 33%; right: 6%; }
+}
+
+@media (max-width: 1199px){
+    .dy-why{ padding: 70px 0 160px; }
+    .dy-why-layout{ grid-template-columns: .85fr 1.15fr; }
+    .dy-why-stats{ left: 26%; right: 4%; padding: 16px 12px; }
+    .dy-why-stat{ gap: 8px; padding: 0 6px; }
+    .dy-why-stat-icon{ font-size: 22px; }
+    .dy-why-stat small{ font-size: 11.5px; }
+}
+
+/* tablet + phone: stacked */
+@media (max-width: 991px){
+    .dy-why{
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 56px 0 0;
+        background-position: center top;
+    }
+    .dy-why::before{
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 500'%3E%3Cdefs%3E%3Cg id='c'%3E%3Crect y='20' width='160' height='30' rx='15'/%3E%3Ccircle cx='45' cy='22' r='25'/%3E%3Ccircle cx='85' cy='10' r='32'/%3E%3Ccircle cx='125' cy='24' r='22'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='white' opacity='.85'%3E%3Cuse href='%23c' transform='translate(30 150) scale(1.1)'/%3E%3Cuse href='%23c' transform='translate(470 110) scale(.8)'/%3E%3Cuse href='%23c' transform='translate(760 190) scale(1.2)'/%3E%3Cuse href='%23c' transform='translate(1130 125) scale(.9)'/%3E%3Cuse href='%23c' transform='translate(1400 200) scale(.7)'/%3E%3C/g%3E%3C/svg%3E"),
+            linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.25) 70%, rgba(255,255,255,0) 100%);
+    }
+    .dy-why-bottom{ height: 130px; background-size: 100% 70px, 100% 100%; }
+    .dy-why::after{
+        height: 110px;
+        background-position: left bottom 71px, left top;
+        background-size: 260px 39px, 100% 110px;
+    }
+    .dy-why-layout{ grid-template-columns: 1fr; }
+    .dy-why-spacer{ display: none; }
+    .dy-why-panel{ max-width: 720px; }
+
+    /* order: text, then the traveller image, then the stats bar */
+    .dy-why-container{ order: 1; }
+    .dy-why-traveler{ order: 2; }
+    .dy-why-stats{ order: 3; }
+
+    .dy-why-traveler{
+        position: relative;
+        left: 0;
+        align-self: flex-start;
+        width: min(78%, 440px);
+        margin-top: 24px;
+    }
+    .dy-why-stats{
+        position: relative;
+        left: auto; right: auto; bottom: auto;
+        width: calc(100% - 32px);
+        margin: -34px auto 24px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 0;
+        padding: 20px 14px;
+        border-radius: 28px;
+    }
+    .dy-why-stat:nth-child(3){ border-left: 0; }
+    .dy-why-stat{ justify-content: flex-start; padding-left: 18px; }
+}
+
+/* laptops / tablets: 2 columns so the text stays readable */
+@media (max-width: 1199px){
+    .dy-why .dy-why-points{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* phone: one card per row */
+@media (max-width: 768px){
+    .dy-why .dy-why-points{ grid-template-columns: 1fr; gap: 14px; }
+    .dy-why .dy-why-point{ height: auto; padding: 18px 18px 20px; }
+    .dy-why .dy-why-point h3{ font-size: 16px; }
+}
+
+@media (max-width: 575px){
+    .dy-why-container{ width: calc(100% - 32px); }
+    .dy-why .dy-why-title{ font-size: clamp(26px, 7.4vw, 32px); }
+    .dy-why .dy-why-intro{ font-size: 15.5px; }
+    .dy-why-actions{ gap: 18px; }
+    .dy-why-btn{ width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .dy-why *, .dy-why *::before, .dy-why *::after{ transition: none !important; }
+}
+</style>
+
+
+<!-- ==========================================
+     WHY DEUTSCHE YATHRAS - HTML
+========================================== -->
+
+<section class="dy-why" id="why-travel-with-us">
+
+    <!-- Seated traveller (transparent PNG) -->
+    <img class="dy-why-traveler"
+         src="{% static 'frontend/traveler.png' %}"
+         alt="Traveller sitting on a rock looking over the valley"
+         loading="lazy">
+
+    <!-- Bottom blend into the next section -->
+    <div class="dy-why-bottom" aria-hidden="true"></div>
+
+    <div class="dy-why-container">
+        <div class="dy-why-layout">
+
+            <!-- LEFT: empty so the balloons + traveller stay visible -->
+            <div class="dy-why-spacer" aria-hidden="true"></div>
+
+            <!-- RIGHT: CONTENT -->
+            <div class="dy-why-panel">
+
+                <span class="dy-why-eyebrow">Why Travel With Us</span>
+
+                <h2 class="dy-why-title">
+                    Why Choose
+                    <span class="dy-why-accent">Deutsche Yathras?<svg class="dy-title-icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke:#f4813f"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.8 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.2 0 5.2 3.1 4 6.3C19 15.6 12 20 12 20z"/></svg></span>
+                </h2>
+
+                <p class="dy-why-intro">
+                    Choosing a travel company means trusting someone with your
+                    holiday plans. We believe that trust starts with clear
+                    communication and understanding what each traveller expects
+                    from a trip.
+                </p>
+
+                <!-- SIX REASONS -->
+                <div class="dy-why-points">
+
+                    <div class="dy-why-point">
+                        <span class="dy-why-point-icon is-orange" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                        <h3>Based in Germany</h3>
+                        <p>Deutsche Yathras is based in Landstuhl, making Germany our business base for organising travel experiences for people living in Germany and across Europe.</p>
+                    </div>
+
+                    <div class="dy-why-point">
+                        <span class="dy-why-point-icon is-blue" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
+                        <h3>A Focus on Indian Travellers</h3>
+                        <p>We organise travel experiences with Indian residents in Germany and Europe in mind. Our group tours and holiday arrangements bring together people who enjoy exploring destinations and sharing experiences with fellow travellers.</p>
+                    </div>
+
+                    <div class="dy-why-point">
+                        <span class="dy-why-point-icon is-orange" aria-hidden="true"><i class="fa-solid fa-bus"></i></span>
+                        <h3>Different Travel Options</h3>
+                        <p>From bus and coach tours to family vacations, couple getaways, private trips and selected motorcycle adventures, we offer different ways to plan a holiday.</p>
+                    </div>
+
+                    <div class="dy-why-point">
+                        <span class="dy-why-point-icon is-blue" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
+                        <h3>Personalised Travel Planning</h3>
+                        <p>Your travel dates, group size, interests and budget all matter. We discuss these details before helping you identify suitable arrangements for your trip.</p>
+                    </div>
+
+                    <div class="dy-why-point">
+                        <span class="dy-why-point-icon is-orange" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
+                        <h3>Travel Assistance</h3>
+                        <p>Our services include itinerary planning, visa guidance, booking assistance and customer support. The exact arrangements depend on your chosen destination and package.</p>
+                    </div>
+
+                    <div class="dy-why-point">
+                        <span class="dy-why-point-icon is-blue" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+                        <h3>A Personal Interest in Bringing People Together</h3>
+                        <p>We believe shared travel experiences can create lasting friendships and memories. That idea is at the centre of what Deutsche Yathras does.</p>
+                    </div>
+
+                </div>
+
+                <!-- BUTTON + EXPLORE THE WORLD -->
+                <div class="dy-why-actions">
+
+                    <a href="{% url 'packages' %}" class="dy-why-btn">
+                        Discover Our Tours
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <div class="dy-why-explore" aria-hidden="true">
+                        <span class="dy-why-explore-text">Explore<br>the World</span>
+                        <svg width="92" height="40" viewBox="0 0 92 40" fill="none">
+                            <path d="M2 30 C22 36 40 22 58 22"
+                                  stroke="#3d6fb7" stroke-width="1.6"
+                                  stroke-linecap="round" stroke-dasharray="2 5"/>
+                            <path d="M90 6 L62 18 L72 22 L76 32 L82 24 L90 6 Z"
+                                  fill="#3d6fb7"/>
+                        </svg>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="dy-why-stats">
+
+        <div class="dy-why-stat">
+            <i class="fa-solid fa-users dy-why-stat-icon c-blue" aria-hidden="true"></i>
+            <div>
+                <strong><span class="dy-count" data-count="12" data-suffix="K+">12K+</span></strong>
+                <small>Happy Travellers</small>
+            </div>
+        </div>
+
+        <div class="dy-why-stat">
+            <i class="fa-solid fa-globe dy-why-stat-icon c-green" aria-hidden="true"></i>
+            <div>
+                <strong><span class="dy-count" data-count="250" data-suffix="+">250+</span></strong>
+                <small>Tours Arranged</small>
+            </div>
+        </div>
+
+        <div class="dy-why-stat">
+            <i class="fa-solid fa-location-dot dy-why-stat-icon c-orange" aria-hidden="true"></i>
+            <div>
+                <strong><span class="dy-count" data-count="45" data-suffix="+">45+</span></strong>
+                <small>Destinations</small>
+            </div>
+        </div>
+
+        <div class="dy-why-stat">
+            <i class="fa-solid fa-shield-halved dy-why-stat-icon c-purple" aria-hidden="true"></i>
+            <div>
+                <strong>24/7</strong>
+                <small>Guide Support</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     WHY DEUTSCHE YATHRAS - JS (stat counters)
+========================================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const counters = document.querySelectorAll(".dy-why .dy-count[data-count]");
+    if (!counters.length) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function run(el) {
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || "";
+        const duration = 1600;
+        const start = performance.now();
+
+        function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+    }
+
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                run(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(function (el) {
+        el.textContent = "0" + (el.dataset.suffix || "");
+        observer.observe(el);
+    });
+
+});
+</script>
+<!-- END WHY DEUTSCHE YATHRAS -->
 <section class="dy-packages-section" id="dyPackages">
     <div class="dy-packages-pin">
 
@@ -1711,7 +3707,498 @@ document.addEventListener('click', function (e) {
 
     </div>
 </section>
+{% load static %}
 
+{% load static %}
+
+<!-- ==========================================================
+     DESIGN 5: INDEX LIST + HERO BANNER
+     - Part 1: the five steps as a clean, scannable index list.
+               Number, title, short text and a round photo on each row.
+               On hover the row lights up and the photo pops out.
+               Everything is visible at once: nothing to click, no JavaScript.
+     - Part 2: wide photo banner (who we are) with a services bar
+               overlapping its bottom edge.
+     Same images / Django tags as before.
+========================================================== -->
+
+<style>
+.dy4{
+    --d-blue: var(--dy-title-blue, #046BF2);
+    --d-navy: #0a2a63;
+    --d-orange: #f4813f;
+    --d-orange-deep: #c4561a;
+    --d-ink: #31405c;
+    --d-muted: #5b6b85;
+    --d-rule: #dbe6f3;
+    --d-gutter: clamp(16px, 4vw, 72px);   /* same even side space as the "Who we are" section */
+
+    position: relative;
+    padding: 96px 0 110px;
+    overflow: clip;
+    isolation: isolate;
+    font-family: var(--dy-body-font, "DM Sans", -apple-system, "Segoe UI", Arial, sans-serif);
+    background: linear-gradient(180deg, #e8f5fd 0%, #e8f6ff 100%);
+}
+.dy4 *, .dy4 *::before, .dy4 *::after{ box-sizing: border-box; }
+.dy4::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--dy-clouds, none);
+    background-size: 900px 560px;
+    opacity: .7;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+.dy4-wrap{
+    width: calc(100% - (var(--d-gutter) * 2));
+    max-width: 1840px;                    /* only stops it stretching on ultra-wide monitors */
+    margin: 0 auto;
+}
+.dy4 :is(a, button):focus-visible{ outline: 3px solid #ffd27a; outline-offset: 3px; }
+
+/* ---------- heading ---------- */
+.dy4-head{ max-width: 660px; margin: 0 0 40px; }
+.dy4-title{
+    margin: 0 0 14px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 3.2vw, 48px);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--d-blue);
+}
+.dy4-intro{ margin: 0; max-width: 54ch; color: var(--d-ink); font-size: 17px; line-height: 1.7; }
+
+/* ==========================================
+   PART 1: INDEX LIST
+========================================== */
+.dy4-list{
+    margin: 0;
+    padding: 14px;
+    list-style: none;
+    border-radius: 38px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid #ffffff;
+    box-shadow: 0 22px 52px rgba(20,48,94,.1);
+    -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+}
+.dy4-row{
+    position: relative;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.4fr) 150px;
+    grid-template-areas: "num title text thumb";
+    align-items: center;
+    column-gap: 40px;
+    padding: 30px 48px;
+    border-radius: 28px;
+    transition: background .35s ease, color .35s ease;
+}
+.dy4-row + .dy4-row::before{
+    content: "";
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 0;
+    height: 1px;
+    background: var(--d-rule);
+    transition: opacity .3s ease;
+}
+
+.dy4-num{
+    grid-area: num;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--d-blue);
+    transition: color .35s ease;
+}
+.dy4-row h3{
+    grid-area: title;
+    margin: 0;
+    color: var(--d-navy);
+    font-size: clamp(20px, 1.8vw, 27px);
+    font-weight: 700;
+    line-height: 1.3;
+    transition: color .35s ease;
+}
+.dy4-row p{
+    grid-area: text;
+    margin: 0;
+    max-width: 72ch;
+    color: var(--d-ink);
+    font-size: 17px;
+    line-height: 1.65;
+    transition: color .35s ease;
+}
+
+.dy4-thumb{
+    grid-area: thumb;
+    position: relative;
+    justify-self: end;
+    width: 128px;
+    height: 128px;
+    margin: 0;
+    transition: transform .45s cubic-bezier(.22,.8,.3,1);
+}
+.dy4-thumb img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    background: #cfe6f6;
+    box-shadow: 0 10px 24px rgba(20,48,94,.2);
+}
+.dy4-thumb i{
+    position: absolute;
+    left: -6px;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: var(--d-orange-deep);
+    color: #ffffff;
+    font-size: 14px;
+}
+
+@media (hover: hover){
+    .dy4-row:hover{ background: var(--d-blue); }
+    .dy4-row:hover::before,
+    .dy4-row:hover + .dy4-row::before{ opacity: 0; }
+    .dy4-row:hover .dy4-num,
+    .dy4-row:hover h3{ color: #ffffff; }
+    .dy4-row:hover p{ color: #e6f0ff; }
+    .dy4-row:hover .dy4-thumb{ transform: scale(1.3) rotate(-6deg); z-index: 2; }
+}
+
+/* ==========================================
+   PART 2: HERO BANNER + SERVICES BAR
+========================================== */
+.dy4-about{ margin-top: 110px; }
+
+.dy4-banner{
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 84px 72px 140px;
+    border-radius: 38px;
+    color: #ffffff;
+    background: var(--d-navy);
+    box-shadow: 0 26px 56px rgba(20,48,94,.22);
+}
+.dy4-banner > img{
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.dy4-banner::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(8,28,68,.94) 0%, rgba(8,28,68,.8) 52%, rgba(8,28,68,.3) 100%);
+}
+.dy4-banner h2{
+    max-width: 14ch;
+    margin: 0 0 16px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(32px, 3.6vw, 54px);
+    font-weight: 600;
+    line-height: 1.12;
+    color: #ffffff;
+}
+.dy4-banner-lead{ max-width: 46ch; margin: 0 0 26px; color: #dbe8fb; font-size: 17px; line-height: 1.7; }
+
+.dy4-facts{ display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
+.dy4-facts li{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 50px;
+    background: rgba(255,255,255,.12);
+    font-size: 15.5px;
+    font-weight: 600;
+}
+.dy4-facts i{ color: #ffb27d; }
+
+.dy4-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 34px;
+    border-radius: 50px;
+    background: var(--d-orange-deep);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s ease, transform .25s ease;
+}
+.dy4-btn:hover{ background: #a84610; color: #ffffff; transform: translateY(-2px); }
+
+.dy4-pin{
+    position: absolute;
+    right: 28px;
+    top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px 10px 10px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.95);
+    box-shadow: 0 10px 26px rgba(10,26,54,.25);
+}
+.dy4-pin i{
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--d-orange-deep);
+    color: #ffffff;
+    font-size: 16px;
+}
+.dy4-pin strong{ display: block; color: var(--d-navy); font-size: 15px; font-weight: 700; line-height: 1.2; }
+.dy4-pin small{ display: block; margin-top: 2px; color: var(--d-muted); font-size: 12.5px; }
+
+/* services bar overlapping the banner */
+.dy4-services{
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    margin: -76px 56px 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    border-radius: 26px;
+    background: var(--d-rule);
+    box-shadow: 0 22px 50px rgba(20,48,94,.18);
+}
+.dy4-svc{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 30px 26px 32px;
+    background: #ffffff;
+}
+.dy4-svc i{
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: #fde3d3;
+    color: var(--d-orange-deep);
+    font-size: 19px;
+}
+.dy4-svc:nth-child(even) i{ background: #d9e7fa; color: var(--d-blue); }
+.dy4-svc strong{ color: var(--d-navy); font-size: 17px; font-weight: 700; line-height: 1.3; }
+.dy4-svc span{ color: var(--d-muted); font-size: 14.5px; line-height: 1.5; }
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 1000px){
+    .dy4{ padding: 68px 0 80px; }
+    .dy4-head{ margin-bottom: 30px; }
+
+    .dy4-row{
+        grid-template-columns: 56px minmax(0, 1fr) 84px;
+        grid-template-areas:
+            "num title thumb"
+            "num text  thumb";
+        column-gap: 18px;
+        row-gap: 6px;
+        padding: 20px 18px;
+    }
+    .dy4-row + .dy4-row::before{ left: 18px; right: 18px; }
+    .dy4-num{ font-size: 40px; }
+    .dy4-thumb{ width: 84px; height: 84px; }
+    .dy4-thumb i{ width: 30px; height: 30px; font-size: 12px; }
+
+    .dy4-about{ margin-top: 80px; }
+    .dy4-banner{ padding: 48px 32px 112px; }
+    .dy4-pin{ display: none; }
+    .dy4-services{ grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -64px 20px 0; }
+    .dy4-svc:last-child{ grid-column: 1 / -1; }
+}
+
+@media (max-width: 575px){
+    .dy4-intro, .dy4-banner-lead{ font-size: 15.5px; }
+    .dy4-list{ padding: 4px; border-radius: 26px; }
+    .dy4-row{ grid-template-columns: 40px minmax(0, 1fr) 64px; column-gap: 14px; padding: 18px 12px; }
+    .dy4-num{ font-size: 32px; }
+    .dy4-row h3{ font-size: 18px; }
+    .dy4-row p{ font-size: 15px; }
+    .dy4-thumb{ width: 64px; height: 64px; align-self: start; }
+    .dy4-thumb i{ display: none; }
+
+    .dy4-banner{ padding: 36px 22px 100px; border-radius: 26px; }
+    .dy4-banner::after{ background: rgba(8,28,68,.86); }
+    .dy4-btn{ width: 100%; }
+    .dy4-services{ grid-template-columns: 1fr; margin: -56px 12px 0; }
+    .dy4-svc{ flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 18px; }
+    .dy4-svc i{ margin: 0; flex: none; }
+    .dy4-svc strong, .dy4-svc span{ flex: 1 1 calc(100% - 64px); }
+    .dy4-svc span{ margin-left: 62px; margin-top: -2px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .dy4 *{ transition: none !important; }
+}
+</style>
+
+
+<!-- ==========================================
+     HTML
+========================================== -->
+
+<section class="dy4" id="planning-process" aria-labelledby="dy4Title">
+    <div class="dy4-wrap">
+
+        <!-- PART 1 -->
+        <div class="dy4-head">
+            <h2 class="dy4-title" id="dy4Title">How we plan your trip</h2>
+            <p class="dy4-intro">
+                A well-planned holiday begins with understanding what you want.
+                These are the five steps we follow, from your first enquiry to support during your trip.
+            </p>
+        </div>
+
+        <ol class="dy4-list">
+
+            <li class="dy4-row">
+                <span class="dy4-num" aria-hidden="true">1</span>
+                <h3>Tell us about your plans</h3>
+                <p>Share your preferred destination, travel dates, number of travellers and the type of holiday you have in mind.</p>
+                <figure class="dy4-thumb">
+                    <img src="{% static 'frontend/a1.avif' %}" alt="" loading="lazy">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                </figure>
+            </li>
+
+            <li class="dy4-row">
+                <span class="dy4-num" aria-hidden="true">2</span>
+                <h3>Discuss your travel requirements</h3>
+                <p>We understand your budget, interests, group size and preferred travel arrangements before suggesting suitable options.</p>
+                <figure class="dy4-thumb">
+                    <img src="{% static 'frontend/assets/images/about/image-2.webp' %}" alt="" loading="lazy">
+                    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                </figure>
+            </li>
+
+            <li class="dy4-row">
+                <span class="dy4-num" aria-hidden="true">3</span>
+                <h3>Review the travel plan</h3>
+                <p>Go through the proposed itinerary and arrangements. Ask questions about the schedule, bookings and services included in your chosen package.</p>
+                <figure class="dy4-thumb">
+                    <img src="{% static 'frontend/service-3.png' %}" alt="" loading="lazy">
+                    <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                </figure>
+            </li>
+
+            <li class="dy4-row">
+                <span class="dy4-num" aria-hidden="true">4</span>
+                <h3>Confirm your booking</h3>
+                <p>Once you are happy with the arrangements, proceed with the booking and receive the relevant travel details.</p>
+                <figure class="dy4-thumb">
+                    <img src="{% static 'frontend/all.png' %}" alt="" loading="lazy">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                </figure>
+            </li>
+
+            <li class="dy4-row">
+                <span class="dy4-num" aria-hidden="true">5</span>
+                <h3>Get travel assistance</h3>
+                <p>Our team is available to assist with travel-related enquiries and support according to the services arranged for your trip.</p>
+                <figure class="dy4-thumb">
+                    <img src="{% static 'frontend/service-6.png' %}" alt="" loading="lazy">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                </figure>
+            </li>
+
+        </ol>
+
+
+        <!-- PART 2 -->
+        <div class="dy4-about">
+
+            <div class="dy4-banner">
+                <img src="{% static 'frontend/assets/images/about/image-1.webp' %}" alt="Travellers exploring a European destination" loading="lazy">
+
+                <div class="dy4-pin">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span>
+                        <strong>Landstuhl, Germany</strong>
+                        <small>Our business base</small>
+                    </span>
+                </div>
+
+                <h2>What you can expect from us</h2>
+                <p class="dy4-banner-lead">
+                    A Germany-based travel and tour company. Tell us the kind of holiday you have in mind and we will help you plan it.
+                </p>
+
+                <ul class="dy4-facts">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Germany-based</li>
+                    <li><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Two years of experience</li>
+                </ul>
+
+                <a href="{% url 'contact' %}" class="dy4-btn">Plan my trip</a>
+            </div>
+
+            <ul class="dy4-services">
+                <li class="dy4-svc">
+                    <i class="fa-solid fa-bus" aria-hidden="true"></i>
+                    <strong>Group tours</strong>
+                    <span>Bus and coach holidays</span>
+                </li>
+                <li class="dy4-svc">
+                    <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                    <strong>Family and couple trips</strong>
+                    <span>Family vacations and romantic getaways</span>
+                </li>
+                <li class="dy4-svc">
+                    <i class="fa-solid fa-route" aria-hidden="true"></i>
+                    <strong>Private travel</strong>
+                    <span>Personalised arrangements</span>
+                </li>
+                <li class="dy4-svc">
+                    <i class="fa-solid fa-motorcycle" aria-hidden="true"></i>
+                    <strong>Motorcycle adventures</strong>
+                    <span>Selected routes for riders</span>
+                </li>
+                <li class="dy4-svc">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    <strong>Planning and assistance</strong>
+                    <span>Support based on the service you choose</span>
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+</section>
+<!-- END PLANNING PROCESS (design 5) -->
 <!-- ============ 4) TESTIMONIALS (same as home) ============ -->
 <div class="our-testimonials tv-testimonials">
 
@@ -1845,55 +4332,73 @@ document.addEventListener('click', function (e) {
 
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="heading1">
-                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">What kind of travel packages do you offer?</button>
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">Who is Deutsche Yathras and what does the company do?</button>
                         </h2>
                         <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="heading1" data-bs-parent="#faqaccordion">
-                            <div class="accordion-body"><p>We offer holiday packages for families, couples, groups and solo travellers, covering popular domestic and international destinations.</p></div>
+                            <div class="accordion-body"><p>Deutsche Yathras is a Germany-based travel and tour company that organises European travel experiences for Indian people living in Germany and across Europe. Based in Landstuhl, the company offers group tours, comfortable bus and coach trips, family holidays, romantic couple getaways, personalised private trips and selected motorcycle adventures. Its aim is to bring people together through travel and help them discover new destinations while creating memorable experiences.</p></div>
                         </div>
                     </div>
 
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="heading2">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">Can I customize a package to suit my plans?</button>
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">Where is Deutsche Yathras located in Germany?</button>
                         </h2>
                         <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#faqaccordion">
-                            <div class="accordion-body"><p>Yes. Tell us your dates, budget and interests, and we will adjust the itinerary, hotels and activities for you.</p></div>
+                            <div class="accordion-body"><p>Deutsche Yathras is located at Berliner Str. 80, 66849 Landstuhl, Germany. From this business location, the company organises travel experiences for Indian residents in Germany and other parts of Europe. Travellers can contact the team by phone at +49 1525 9283551 or by email at deutscheyathras@gmail.com for information about available tours, holiday arrangements and travel enquiries.</p></div>
                         </div>
                     </div>
 
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="heading3">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">Do you provide visa support?</button>
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">How much experience does Deutsche Yathras have as a tour agency in Germany?</button>
                         </h2>
                         <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#faqaccordion">
-                            <div class="accordion-body"><p>Yes. We guide you through tourist visa applications and documentation for many destinations, including the UAE, Turkey, Thailand and more.</p></div>
+                            <div class="accordion-body"><p>Deutsche Yathras has been organising travel experiences for the past two years, focusing on European group tours, coach holidays, family vacations, couple getaways and personalised private trips. During this time, the company has focused on bringing Indian travellers living in Germany and across Europe together through shared travel experiences. Its services are planned around different travel preferences, group sizes and holiday requirements.</p></div>
                         </div>
                     </div>
 
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="heading4">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">What is included in a travel package?</button>
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">Who can travel with Deutsche Yathras?</button>
                         </h2>
                         <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#faqaccordion">
-                            <div class="accordion-body"><p>Inclusions differ by package. Each package page lists what is covered, such as stay, transfers, sightseeing and meals.</p></div>
+                            <div class="accordion-body"><p>Deutsche Yathras primarily caters to Indian travellers living in Germany and across Europe. Its travel arrangements are suitable for families planning holidays together, couples looking for private getaways, friends interested in group trips and individuals who enjoy meeting fellow travellers. The company offers different travel options, including organised European tours, coach trips and customised private travel arrangements.</p></div>
                         </div>
                     </div>
 
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="heading5">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">How do I book a trip with you?</button>
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">What makes Deutsche Yathras different from other travel agencies in Germany?</button>
                         </h2>
                         <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#faqaccordion">
-                            <div class="accordion-body"><p>Choose a package, then send an enquiry or use the Book Now option. Our team will confirm the details with you.</p></div>
+                            <div class="accordion-body"><p>Deutsche Yathras focuses on bringing Indian travellers living in Germany and Europe together through shared travel experiences. Its services cover different travel preferences, from organised bus and coach tours to family holidays, romantic couple trips and personalised private journeys. The company also organises selected motorcycle adventures. This combination of group travel and customised arrangements gives travellers different ways to plan their European holidays.</p></div>
                         </div>
                     </div>
 
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="heading6">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">What is your cancellation and refund policy?</button>
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">Does Deutsche Yathras offer personalised Europe trip packages from Germany?</button>
                         </h2>
                         <div id="collapse6" class="accordion-collapse collapse" aria-labelledby="heading6" data-bs-parent="#faqaccordion">
-                            <div class="accordion-body"><p>Cancellation terms depend on the package and booking date. Please check the package details or contact us before you pay.</p></div>
+                            <div class="accordion-body"><p>Yes. Deutsche Yathras offers personalised private trips and customised travel arrangements for people planning holidays from Germany. Travellers can discuss their preferred destinations, travel dates, budget, interests and group size to identify suitable options. This service is useful for people who prefer a private holiday plan instead of following a fixed group tour schedule. Contact the team to discuss your requirements and available arrangements.</p></div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading7">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7" aria-expanded="false" aria-controls="collapse7">What types of Europe tours and Germany tour packages can I enquire about?</button>
+                        </h2>
+                        <div id="collapse7" class="accordion-collapse collapse" aria-labelledby="heading7" data-bs-parent="#faqaccordion">
+                            <div class="accordion-body"><p>Deutsche Yathras organises European group tours, bus and coach holidays, family vacations, romantic getaways, personalised private trips and selected motorcycle adventures. Travellers looking for Europe tours or Germany-based holiday arrangements can contact the company to enquire about available destinations and travel plans. The suitable package and arrangements depend on the destination, dates and type of trip requested.</p></div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading8">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8" aria-expanded="false" aria-controls="collapse8">How can I plan a holiday with Deutsche Yathras?</button>
+                        </h2>
+                        <div id="collapse8" class="accordion-collapse collapse" aria-labelledby="heading8" data-bs-parent="#faqaccordion">
+                            <div class="accordion-body"><p>To plan a holiday with Deutsche Yathras, contact the team with your preferred destination, travel dates, number of travellers and holiday requirements. You can discuss group tours, family vacations, couple getaways or customised private trips. The team can then help you understand the available travel arrangements and relevant services for your chosen trip. You can reach Deutsche Yathras at +49 1525 9283551 or deutscheyathras@gmail.com.</p></div>
                         </div>
                     </div>
 
@@ -1903,7 +4408,6 @@ document.addEventListener('click', function (e) {
         </div>
     </div>
 </div>
-
 {% endblock %}
 
 

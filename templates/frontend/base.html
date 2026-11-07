@@ -919,6 +919,81 @@ a, button, .btn-default, [role="button"], .open-book-trip {
 		/* keep the footer clear of the bar */
 		body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
 	}
+	/* ==========================================
+   MOBILE: LEFT-ALIGN EVERYTHING
+========================================== */
+@media (max-width: 767px) {
+
+    /* headings + intro text that were centred */
+    .dy-gal-head,
+    .tv-head,
+    .dy-svc-head,
+    .our-blog .section-title,
+    .our-blog .section-title-center,
+    .dy-photo-gallery-header,
+    .dy-destinations-empty,
+    .dy-packages-empty,
+    .dy-gal-empty {
+        text-align: left !important;
+    }
+
+    .dy-gal-head h2,
+    .tv-lead,
+    .dy-svc-head p,
+    .dy-photo-gallery .dy-photo-gallery-header p,
+    .dy-photo-gallery .dy-photo-gallery-header h2 {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* blog title accent line was centred with auto margins */
+    .our-blog .dy-title-accent {
+        margin: 0 !important;
+    }
+
+    /* the heading wrappers: stick to the left edge */
+    .dy-gal-head {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* centred buttons / rows -> left */
+    .dy-gal-footer,
+    .dy-blog-all,
+    .dy-photo-gallery-footer,
+    .dy-sv-ctrl,
+    .dy-stack-mdots {
+        justify-content: flex-start !important;
+    }
+
+    .dy-gal-footer {
+        padding-left: 20px;
+    }
+
+    .tv-kicker,
+    .dy-why-eyebrow {
+        justify-content: flex-start;
+    }
+
+    /* testimonial block + couple image */
+    .tv-couple {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+
+    /* stat cards, tags and labels */
+    .dy-story-feature,
+    .dy-why-stat {
+        align-items: flex-start;
+        text-align: left;
+        justify-content: flex-start;
+    }
+
+    /* story features: icon beside text, left aligned */
+    .dy-story-feature {
+        flex-direction: column;
+    }
+}
 	</style>
 
 	<!-- Preloader End -->
