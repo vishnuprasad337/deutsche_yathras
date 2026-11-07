@@ -241,6 +241,45 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
         filter:drop-shadow(0 14px 22px rgba(20,48,94,.18));}
     .dy-map-card{position:relative;z-index:1;}
 }
+/* ==========================================
+   MATCH PACKAGES + ABOUT + HOME PALETTE
+   Change only --dy-title-blue
+========================================== */
+:root{
+    --dy-title-blue: #046BF2;
+    --dy-navy: var(--dy-title-blue);
+    --dy-blue: var(--dy-title-blue);
+}
+
+/* headings and blue text */
+.dy-h2,
+.dy-eyebrow,
+.dy-info-card h3,
+.dy-form-card h3,
+.dy-modal-box h3,
+.dy-field label{
+    color: var(--dy-title-blue) !important;
+}
+
+/* orange accent word stays orange */
+.dy-h2 .acc{ color: #f4813f !important; }
+
+/* info card links, address text, icons */
+.dy-info-card a{ color: var(--dy-title-blue); }
+.dy-info-card a:hover{ color: #f4813f; }
+.dy-map-address{ color: var(--dy-title-blue); }
+.dy-info-icon,
+.dy-modal-icon{ background: var(--dy-title-blue); }
+.dy-info-card:hover .dy-info-icon{ background: #f4813f; }
+
+/* form focus + CTA box */
+.dy-field input:focus,
+.dy-field textarea:focus{
+    border-color: var(--dy-title-blue);
+    box-shadow: 0 0 0 4px rgba(4,107,242,.15);
+}
+.dy-cta-box{ background: var(--dy-title-blue); }
+.dy-btn-ghost:hover{ color: var(--dy-title-blue); }
 </style>
 {% endblock %}
 

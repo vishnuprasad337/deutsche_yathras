@@ -180,6 +180,39 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
     .dy-blogs::before,.dy-blogs-plane{animation:none !important;}
     .dy-blog-card,.dy-blog-image img,.dy-btn,.dy-btn-ghost,.dy-blog-more,.dy-pager a{transition:none !important;}
 }
+/* ==========================================
+   MATCH PACKAGES + ABOUT + HOME PALETTE
+   Change only --dy-title-blue
+========================================== */
+:root{
+    --dy-title-blue: #046BF2;
+    --dy-navy: var(--dy-title-blue);
+    --dy-blue: var(--dy-title-blue);
+}
+
+/* headings and blue text */
+.dy-h2,
+.dy-eyebrow,
+.dy-blog-empty h3,
+.dy-blog-body h3{
+    color: var(--dy-title-blue) !important;
+}
+
+/* orange accent word stays orange */
+.dy-h2 .acc{ color: #f4813f !important; }
+
+/* card title hover */
+.dy-blog-body h3 a:hover{ color: #f4813f; }
+
+/* date badge, Read More button, pagination, CTA box */
+.dy-blog-badge{ color: var(--dy-title-blue); }
+.dy-blog-more{ background: var(--dy-title-blue); }
+.dy-blog-more:hover{ background: #0356c4; }
+.dy-pager a{ color: var(--dy-title-blue); }
+.dy-pager a:hover{ border-color: var(--dy-title-blue); }
+.dy-pager li.active a{ background: var(--dy-title-blue); border-color: var(--dy-title-blue); color: #fff; }
+.dy-cta-box{ background: var(--dy-title-blue); }
+.dy-btn-ghost:hover{ color: var(--dy-title-blue); }
 </style>
 {% endblock %}
 

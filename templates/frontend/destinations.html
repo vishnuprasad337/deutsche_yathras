@@ -199,6 +199,31 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
     .dy-dests::before,.dy-dests-plane{animation:none !important;}
     .dy-place-card,.dy-place-image>img,.dy-place-arrow,.dy-place-btn,.dy-btn,.dy-btn-ghost{transition:none !important;}
 }
+/* ==========================================
+   MATCH PACKAGES + ABOUT + HOME PALETTE
+   Change only --dy-title-blue
+========================================== */
+:root{
+    --dy-title-blue: #046BF2;
+    --dy-navy: var(--dy-title-blue);
+    --dy-blue: var(--dy-title-blue);
+}
+
+/* every heading and blue text */
+.dy-h2,
+.dy-eyebrow,
+.dy-dest-empty h3{
+    color: var(--dy-title-blue) !important;
+}
+
+/* orange accent word stays orange */
+.dy-h2 .acc{
+    color: #f4813f !important;
+}
+
+/* CTA box + ghost button use the same blue */
+.dy-cta-box{ background: var(--dy-title-blue); }
+.dy-btn-ghost:hover{ color: var(--dy-title-blue); }
 </style>
 {% endblock %}
 
