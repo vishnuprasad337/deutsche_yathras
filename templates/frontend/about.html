@@ -3652,16 +3652,16 @@ document.addEventListener("DOMContentLoaded", function () {
                         <img class="dy-pc-img" src="{{ package.main_image.url }}" alt="{{ package.name }}" loading="lazy">
                         {% endif %}
 
-                        <!-- whole card is clickable (Know More page) -->
-                        <a href="{% url 'packages' %}" class="dy-pc-cover" aria-label="View {{ package.name }}"></a>
+                        <!-- whole card is clickable (opens the package page) -->
+                        <a href="{% url 'package_detail' slug=package.slug %}" class="dy-pc-cover" aria-label="View {{ package.name }}"></a>
 
                         {% if package.is_featured %}
-<span class="dy-pc-featured"><i class="fa-solid fa-star"></i> Featured</span>
-{% endif %}
+                        <span class="dy-pc-featured"><i class="fa-solid fa-star"></i> Featured</span>
+                        {% endif %}
 
-{% if package.duration %}
-<span class="dy-pc-badge"><i class="fa-regular fa-clock"></i> {{ package.duration }}</span>
-{% endif %}
+                        {% if package.duration %}
+                        <span class="dy-pc-badge"><i class="fa-regular fa-clock"></i> {{ package.duration }}</span>
+                        {% endif %}
 
                         <div class="dy-pc-body">
 
@@ -3687,13 +3687,25 @@ document.addEventListener("DOMContentLoaded", function () {
                                     <a href="#" class="dy-pc-btn dy-pc-btn-gold open-book-trip" data-service-name="{{ package.name }}">
                                         Book Now <i class="fa-solid fa-arrow-right"></i>
                                     </a>
-                                    <a href="{% url 'packages' %}" class="dy-pc-btn dy-pc-btn-white">
+                                    <a href="{% url 'package_detail' slug=package.slug %}" class="dy-pc-btn dy-pc-btn-white">
                                         Know More <i class="fa-solid fa-arrow-right"></i>
                                     </a>
                                 </div>
 
-                            </div>
-                        </div>
+                            </div><!-- /dy-pc-foot -->
+
+                            <!-- WHATSAPP: opens a chat asking for this package's itinerary.
+                                 To change the number, edit 4915259283551 (country code + number, no + or spaces).
+                                 To change the message, edit the text after ?text= -->
+                            <a href="https://wa.me/4915259283551?text=Hello%20Deutsche%20Yathras%2C%20may%20I%20know%20the%20full%20day-wise%20itinerary%2C%20inclusions%20and%20price%20of%20the%20{{ package.name|urlencode }}%20package%3F"
+                               class="dy-pc-wa"
+                               target="_blank"
+                               rel="noopener"
+                               aria-label="Ask for the itinerary of {{ package.name }} on WhatsApp">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask for Itinerary
+                            </a>
+
+                        </div><!-- /dy-pc-body -->
 
                     </article>
                 </div>
@@ -4064,6 +4076,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
 @media (prefers-reduced-motion: reduce){
     .dy4 *{ transition: none !important; }
+}
+/* ---------- ASK FOR ITINERARY (WhatsApp) on package cards ---------- */
+.dy-pc-wa{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:10px;
+	width:100%;
+	margin-top:12px;
+	padding:13px 18px;
+	border-radius:50px;
+	background:rgba(4,14,34,.35);
+	border:1.5px solid rgba(255,255,255,.85);
+	color:#ffffff;
+	-webkit-backdrop-filter:blur(6px);
+	        backdrop-filter:blur(6px);
+	font-size:11.5px;
+	font-weight:700;
+	letter-spacing:.12em;
+	text-transform:uppercase;
+	line-height:1.2;
+	text-decoration:none;
+	white-space:nowrap;
+	cursor:pointer;
+	pointer-events:auto;           /* the card body has pointer-events:none, so this is needed */
+	transition:background .3s ease,color .3s ease,transform .3s ease,border-color .3s ease;
+}
+.dy-pc-wa i{font-size:19px;color:#25D366;transition:color .3s ease;}
+.dy-pc-wa:hover{background:#ffffff;border-color:#ffffff;color:#0a1a36;transform:translateY(-2px);}
+.dy-pc-wa:hover i{color:#1ebe5b;}
+.dy-pc-wa:focus-visible{outline:3px solid #f5a623;outline-offset:3px;}
+
+/* the extra button makes the text block taller: more height for the package cards in this section only */
+.dy-packages-section .dy-pc{min-height:540px;}
+@media (min-width:992px){
+	.dy-packages-section .dy-pc{
+		height:clamp(500px, calc(100vh - 220px), 660px);
+		min-height:0;
+	}
+}
+@media (max-width:575px){
+	.dy-packages-section .dy-pc{min-height:560px;}
+	.dy-pc-wa{padding:12px 10px;}
 }
 </style>
 

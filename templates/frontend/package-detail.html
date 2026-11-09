@@ -95,6 +95,18 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-btn-navy:hover{background:#0e2347;}
 .dy-btn:focus-visible{outline:3px solid var(--dy-gold);outline-offset:3px;}
 
+/* WhatsApp "Ask for Itinerary" button (light background version, used under the facts) */
+.dy-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 28px;border-radius:50px;background:#fff;border:1.5px solid var(--dy-navy);color:var(--dy-navy);
+    font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;
+    text-decoration:none;white-space:nowrap;cursor:pointer;
+    box-shadow:0 8px 22px rgba(20,48,94,.08);
+    transition:background .3s ease,color .3s ease,transform .3s ease,border-color .3s ease;}
+.dy-wa i{font-size:20px;color:#25D366;}
+.dy-wa:hover{background:var(--dy-navy);border-color:var(--dy-navy);color:#fff;transform:translateY(-2px);}
+.dy-wa:focus-visible{outline:3px solid var(--dy-gold);outline-offset:3px;}
+.dy-wa-row{margin-top:22px;}
+
 /* scroll reveal: left column slides from the left, right from the right */
 .rv-ready .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s);}
 .rv-ready .rv.in{opacity:1;transform:none;}
@@ -206,6 +218,13 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-cta-card h3{margin:0 0 20px;color:#fff;font-family:"Playfair Display",Georgia,serif !important;font-weight:800 !important;font-size:26px;line-height:1.2;}
 .dy-cta-card .dy-btn{background:var(--dy-navy);box-shadow:0 10px 22px rgba(20,48,94,.3);width:100%;}
 .dy-cta-card .dy-btn:hover{background:#fff;color:var(--dy-navy);}
+
+/* WhatsApp button inside the orange card: white outline, full width, under Book Now */
+.dy-cta-card .dy-wa{width:100%;margin-top:12px;background:transparent;border-color:rgba(255,255,255,.9);color:#fff;box-shadow:none;}
+.dy-cta-card .dy-wa i{color:#fff;transition:color .3s ease;}
+.dy-cta-card .dy-wa:hover{background:#fff;border-color:#fff;color:var(--dy-navy);}
+.dy-cta-card .dy-wa:hover i{color:#25D366;}
+
 .dy-cta-more{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.4);}
 .dy-cta-more i{font-size:20px;}
 .dy-cta-more small{display:block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;}
@@ -247,6 +266,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 }
 @media(max-width:575px){
     .dy-fact{width:100%;border-radius:30px;}
+    .dy-wa-row .dy-wa{width:100%;}
     .dy-box,.dy-lists>div{padding:26px 22px;}
     .dy-cta-card{padding:28px 22px;}
     .dy-art{max-width:320px;}
@@ -257,7 +277,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
     .rv-ready .rv{opacity:1;transform:none;transition:none;}
     .dy-art path{clip-path:none;animation:none !important;}
     .dy-art .dy-art-plane{opacity:1;transform:none;}
-    .dy-btn{transition:none !important;}
+    .dy-btn,.dy-wa{transition:none !important;}
 }
 </style>
 {% endblock %}
@@ -326,6 +346,19 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                                     {% endif %}
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- WHATSAPP: Ask for Itinerary (visible near the top, also on mobile).
+                             To change the number, edit 4915259283551 (country code + number, no + or spaces).
+                             To change the message, edit the text after ?text= -->
+                        <div class="dy-wa-row">
+                            <a href="https://wa.me/4915259283551?text=Hello%20Deutsche%20Yathras%2C%20may%20I%20know%20the%20full%20day-wise%20itinerary%2C%20inclusions%20and%20price%20of%20the%20{{ package.name|urlencode }}%20package%3F"
+                               class="dy-wa"
+                               target="_blank"
+                               rel="noopener"
+                               aria-label="Ask for the itinerary of {{ package.name }} on WhatsApp">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask for Itinerary
+                            </a>
                         </div>
                     </div>
 
@@ -408,6 +441,16 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                            data-package-slug="{{ package.slug }}">
                             Book Now <i class="fa-solid fa-arrow-right"></i>
                         </a>
+
+                        <!-- WHATSAPP: Ask for Itinerary (same message as above) -->
+                        <a href="https://wa.me/4915259283551?text=Hello%20Deutsche%20Yathras%2C%20may%20I%20know%20the%20full%20day-wise%20itinerary%2C%20inclusions%20and%20price%20of%20the%20{{ package.name|urlencode }}%20package%3F"
+                           class="dy-wa"
+                           target="_blank"
+                           rel="noopener"
+                           aria-label="Ask for the itinerary of {{ package.name }} on WhatsApp">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask for Itinerary
+                        </a>
+
                         <div class="dy-cta-more">
                             <i class="fa-solid fa-headset"></i>
                             <div>

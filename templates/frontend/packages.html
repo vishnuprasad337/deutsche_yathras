@@ -204,8 +204,8 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-pkg-price strong.is-request{font-size:18px;}
 .dy-pkg-currency{margin-right:2px;font-size:.7em;vertical-align:.1em;}
 
-/* action buttons: Book Now + Know More */
-.dy-pkg-actions{display:flex;flex:1;justify-content:flex-end;gap:10px;pointer-events:auto;}
+/* action buttons: WhatsApp + Book Now + Know More */
+.dy-pkg-actions{display:flex;flex:1;align-items:center;justify-content:flex-end;gap:10px;pointer-events:auto;}
 .dy-pkg-book,.dy-pkg-enquire{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     padding:13px 18px;border-radius:50px;
@@ -224,6 +224,23 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-pkg-enquire{color:#fff;border:1.5px solid rgba(255,255,255,.85);}
 .dy-pkg-enquire:hover{background:#fff;color:#0a1a36;}
 .dy-pkg-book:focus-visible,.dy-pkg-enquire:focus-visible{outline:3px solid var(--dy-gold);outline-offset:3px;}
+
+/* WhatsApp button: same glass style as Book Now / Know More, full width under them.
+   Only the WhatsApp icon keeps its green so people recognise it. */
+.dy-pkg-wa{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;margin-top:12px;padding:13px 18px;border-radius:50px;
+    background:rgba(4,14,34,.35);border:1.5px solid rgba(255,255,255,.85);color:#fff;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+    pointer-events:auto;
+    transition:background .3s ease,color .3s ease,transform .3s ease,border-color .3s ease;
+}
+.dy-pkg-wa i{font-size:19px;color:#25D366;transition:color .3s ease;}
+.dy-pkg-wa:hover{background:#fff;border-color:#fff;color:#0a1a36;transform:translateY(-2px);}
+.dy-pkg-wa:hover i{color:#1ebe5b;}
+.dy-pkg-wa:focus-visible{outline:3px solid var(--dy-gold);outline-offset:3px;}
 
 /* narrow cards: price on top, buttons side by side below */
 @container (max-width: 430px){
@@ -282,7 +299,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 
 @media(prefers-reduced-motion:reduce){
     .dy-pkgs::before,.dy-pkgs-plane{animation:none !important;}
-    .dy-pkg-card,.dy-pkg-img,.dy-filter,.dy-btn,.dy-btn-ghost,.dy-pkg-enquire,.dy-pkg-book{transition:none !important;}
+    .dy-pkg-card,.dy-pkg-img,.dy-filter,.dy-btn,.dy-btn-ghost,.dy-pkg-enquire,.dy-pkg-book,.dy-pkg-wa{transition:none !important;}
 }
 
 /* ==========================================
@@ -378,9 +395,9 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                    class="dy-pkg-cover"
                    aria-label="View details for {{ package.name }}"></a>
                 <!-- FEATURED BADGE -->
-{% if package.is_featured %}
-<span class="dy-pkg-featured"><i class="fa-solid fa-star" aria-hidden="true"></i> Featured</span>
-{% endif %}
+                {% if package.is_featured %}
+                <span class="dy-pkg-featured"><i class="fa-solid fa-star" aria-hidden="true"></i> Featured</span>
+                {% endif %}
                 <!-- DURATION BADGE -->
                 {% if package.duration %}
                 <span class="dy-pkg-badge"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{ package.duration }}</span>
@@ -409,6 +426,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                         </div>
 
                         <div class="dy-pkg-actions">
+
                             <a href="#"
                                class="dy-pkg-book open-book-trip"
                                data-package-id="{{ package.id }}"
@@ -423,6 +441,18 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                         </div>
 
                     </div><!-- /dy-pkg-foot -->
+
+                    <!-- WHATSAPP: opens a chat asking for this package's itinerary.
+                         To change the number, edit 4915259283551 (country code + number, no + or spaces).
+                         To change the message, edit the text after ?text= -->
+                    <a href="https://wa.me/4915259283551?text=Hello%20Deutsche%20Yathras%2C%20may%20I%20know%20the%20full%20day-wise%20itinerary%2C%20inclusions%20and%20price%20of%20the%20{{ package.name|urlencode }}%20package%3F"
+                       class="dy-pkg-wa"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="Ask for the itinerary of {{ package.name }} on WhatsApp">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask for Itinerary
+                    </a>
+
 
                 </div><!-- /dy-pkg-body -->
 
