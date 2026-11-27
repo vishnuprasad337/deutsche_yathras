@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /django-admin/
+Disallow: /admin/
+Disallow: /media/private/
+Allow: /
+
+Sitemap: https://deutscheyathras.com/sitemap.xml

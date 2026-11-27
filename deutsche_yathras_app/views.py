@@ -1169,9 +1169,6 @@ def blog_detail(request, slug):
 
 
 
-def contact(request):
-    return render(request, "frontend/contact.html")
-
 
 from django.shortcuts import render
 from django.core.paginator import Paginator

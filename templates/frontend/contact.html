@@ -129,6 +129,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 
 .dy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 .dy-grid .full{grid-column:1/-1;}
+.dy-field{min-width:0;}
 .dy-field label{display:flex;align-items:center;gap:8px;margin-bottom:7px;color:var(--dy-navy);font-size:13px;font-weight:700;letter-spacing:.3px;}
 .dy-field label i{color:var(--dy-orange);font-size:13px;}
 .dy-field label small{margin-left:auto;padding:2px 10px;border-radius:20px;background:#eef3fa;color:#6b7280;font-size:11px;font-weight:600;}
@@ -138,6 +139,35 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-field input:focus,.dy-field textarea:focus{outline:none;background:#fff;border-color:var(--dy-navy);
     box-shadow:0 0 0 4px rgba(20,48,94,.12);}
 .dy-field textarea{min-height:130px;resize:vertical;}
+
+/* phone with flag + country code dropdown */
+.dy-phone-row{position:relative;display:flex;gap:8px;}
+.dy-phone-row>input[type=tel]{flex:1;min-width:0;width:auto;}
+.dy-cc-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:0 12px;min-height:50px;
+    border:1.5px solid #dbe3ef;border-radius:16px;background:#f7faff;color:#1f2937;font-size:15px;font-weight:600;
+    cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s;}
+.dy-cc-btn:hover{background:#fff;}
+.dy-cc-btn:focus-visible,.dy-cc-btn[aria-expanded="true"]{outline:none;background:#fff;border-color:var(--dy-title-blue,#046BF2);
+    box-shadow:0 0 0 4px rgba(4,107,242,.15);}
+.dy-cc-btn img{width:24px;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);display:block;}
+.dy-cc-btn .fa-chevron-down{font-size:11px;color:#6b7280;transition:transform .25s;}
+.dy-cc-btn[aria-expanded="true"] .fa-chevron-down{transform:rotate(180deg);}
+.dy-cc-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:320px;max-width:calc(100vw - 56px);
+    padding:8px;background:#fff;border:1.5px solid #dbe3ef;border-radius:16px;box-shadow:0 16px 40px rgba(20,48,94,.2);}
+.dy-cc-pop[hidden]{display:none;}
+.dy-cc-pop .dy-cc-search{padding:10px 14px;font-size:14px;border-radius:12px;margin-bottom:6px;}
+.dy-cc-list{max-height:240px;overflow-y:auto;margin:0;padding:0;list-style:none;}
+.dy-cc-list li[hidden]{display:none;}
+.dy-cc-empty{margin:0;padding:14px 10px;color:#6b7280;font-size:14px;text-align:center;}
+.dy-cc-empty[hidden]{display:none;}
+.dy-cc-list li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;cursor:pointer;
+    color:#1f2937;font-size:14.5px;}
+.dy-cc-list li:hover,.dy-cc-list li.is-active{background:#eef5ff;}
+.dy-cc-list li[aria-selected="true"]{background:#e3efff;font-weight:700;}
+.dy-cc-list li img{width:24px;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:0 0 24px;}
+.dy-cc-list li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dy-cc-list li .c{color:#6b7280;font-weight:600;}
+@media(max-width:640px){.dy-cc-btn{font-size:16px;}}
 
 /* honeypot (hidden spam trap) */
 .dy-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;}
@@ -229,8 +259,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
     .dy-contact::before,.dy-contact-plane,.dy-modal-box{animation:none !important;}
     .dy-info-card,.dy-info-icon,.dy-btn,.dy-btn-ghost{transition:none !important;}
 }
-/* traveler image (left of map, desktop only) */
-/* traveler image (left of map, desktop only) */
+
 /* traveler image (left of map, desktop only) */
 .dy-traveler{display:none;}
 @media(min-width:1780px){
@@ -241,6 +270,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
         filter:drop-shadow(0 14px 22px rgba(20,48,94,.18));}
     .dy-map-card{position:relative;z-index:1;}
 }
+
 /* ==========================================
    MATCH PACKAGES + ABOUT + HOME PALETTE
    Change only --dy-title-blue
@@ -344,10 +374,12 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 
         <!-- MAP (left) + FORM (right) -->
         <div class="dy-split">
-           <!-- TRAVELER IMAGE -->
-    <div class="dy-traveler" aria-hidden="true">
-        <img src="{% static 'frontend/travel.png' %}" alt="" loading="lazy">
-    </div>
+
+            <!-- TRAVELER IMAGE -->
+            <div class="dy-traveler" aria-hidden="true">
+                <img src="{% static 'frontend/travel.png' %}" alt="" loading="lazy">
+            </div>
+
             <!-- MAP -->
             <div class="dy-map-card">
                 <div class="dy-map-frame">
@@ -395,10 +427,31 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                             <label for="cxEmail"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email <small>optional</small></label>
                             <input type="email" id="cxEmail" name="email" maxlength="254" placeholder="you@example.com" autocomplete="email">
                         </div>
+
+                        <!-- PHONE with country code dropdown -->
                         <div class="dy-field">
                             <label for="cxPhone"><i class="fa-solid fa-phone" aria-hidden="true"></i> Phone</label>
-                            <input type="tel" id="cxPhone" name="phone" maxlength="25" placeholder="Your phone number" autocomplete="tel" required>
+                            <div class="dy-phone-row">
+                                <button type="button" class="dy-cc-btn" id="cxCcBtn" aria-haspopup="listbox"
+                                        aria-expanded="false" aria-controls="cxCcPop" aria-label="Country code">
+                                    <img id="cxCcFlag" src="https://flagcdn.com/w40/de.png" alt="" width="24" height="18">
+                                    <span id="cxCcCode">+49</span>
+                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                                </button>
+                                <div class="dy-cc-pop" id="cxCcPop" hidden>
+                                    <input type="text" class="dy-cc-search" id="cxCcSearch" placeholder="Search country or code"
+                                           autocomplete="off" aria-label="Search country">
+                                    <ul class="dy-cc-list" id="cxCcList" role="listbox"></ul>
+                                    <p class="dy-cc-empty" id="cxCcEmpty" hidden>No country found</p>
+                                </div>
+                                <input type="hidden" id="cxCode" value="+49">
+                                <input type="tel" id="cxPhone" maxlength="15" placeholder="Phone number"
+                                       autocomplete="tel-national" inputmode="numeric" required>
+                            </div>
+                            <!-- combined value (+code + number) is sent to the server as "phone" -->
+                            <input type="hidden" name="phone" id="cxPhoneFull">
                         </div>
+
                         <div class="dy-field full">
                             <label for="cxMessage"><i class="fa-solid fa-comment" aria-hidden="true"></i> Message <small>optional</small></label>
                             <textarea id="cxMessage" name="message" rows="4" maxlength="2000" placeholder="Tell us how we can help..."></textarea>
@@ -472,6 +525,9 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
     var btnIcon = btn ? btn.querySelector('.cx-submit-icon') : null;
     var successModal = document.getElementById('contactSuccess');
     var successClose = document.getElementById('cxSuccessClose');
+    var codeEl = document.getElementById('cxCode');
+    var phoneEl = document.getElementById('cxPhone');
+    var phoneFull = document.getElementById('cxPhoneFull');
     if (!form || !btn) return;
 
     // keep the popup at the <body> root so the fixed header never covers it
@@ -530,6 +586,156 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
         if (e.key === 'Escape') closeSuccess();
     });
 
+    /* ---------- Country code dropdown with flags ---------- */
+    var COUNTRIES = [
+        /* all countries and territories, A-Z */
+        ['af','Afghanistan','+93'],['ax','Åland Islands','+358'],['al','Albania','+355'],['dz','Algeria','+213'],
+        ['as','American Samoa','+1684'],['ad','Andorra','+376'],['ao','Angola','+244'],['ai','Anguilla','+1264'],
+        ['ag','Antigua and Barbuda','+1268'],['ar','Argentina','+54'],['am','Armenia','+374'],['aw','Aruba','+297'],
+        ['au','Australia','+61'],['at','Austria','+43'],['az','Azerbaijan','+994'],['bs','Bahamas','+1242'],
+        ['bh','Bahrain','+973'],['bd','Bangladesh','+880'],['bb','Barbados','+1246'],['by','Belarus','+375'],
+        ['be','Belgium','+32'],['bz','Belize','+501'],['bj','Benin','+229'],['bm','Bermuda','+1441'],
+        ['bt','Bhutan','+975'],['bo','Bolivia','+591'],['ba','Bosnia and Herzegovina','+387'],['bw','Botswana','+267'],
+        ['br','Brazil','+55'],['vg','British Virgin Islands','+1284'],['bn','Brunei','+673'],['bg','Bulgaria','+359'],
+        ['bf','Burkina Faso','+226'],['bi','Burundi','+257'],['cv','Cabo Verde','+238'],['kh','Cambodia','+855'],
+        ['cm','Cameroon','+237'],['ca','Canada','+1'],['bq','Caribbean Netherlands','+599'],['ky','Cayman Islands','+1345'],
+        ['cf','Central African Republic','+236'],['td','Chad','+235'],['cl','Chile','+56'],['cn','China','+86'],
+        ['co','Colombia','+57'],['km','Comoros','+269'],['cg','Congo','+242'],['ck','Cook Islands','+682'],
+        ['cr','Costa Rica','+506'],['ci','Côte d\'Ivoire','+225'],['hr','Croatia','+385'],['cu','Cuba','+53'],
+        ['cw','Curaçao','+599'],['cy','Cyprus','+357'],['cz','Czechia','+420'],['dk','Denmark','+45'],
+        ['dj','Djibouti','+253'],['dm','Dominica','+1767'],['do','Dominican Republic','+1809'],['cd','DR Congo','+243'],
+        ['ec','Ecuador','+593'],['eg','Egypt','+20'],['sv','El Salvador','+503'],['gq','Equatorial Guinea','+240'],
+        ['er','Eritrea','+291'],['ee','Estonia','+372'],['sz','Eswatini','+268'],['et','Ethiopia','+251'],
+        ['fk','Falkland Islands','+500'],['fo','Faroe Islands','+298'],['fj','Fiji','+679'],['fi','Finland','+358'],
+        ['fr','France','+33'],['gf','French Guiana','+594'],['pf','French Polynesia','+689'],['ga','Gabon','+241'],
+        ['gm','Gambia','+220'],['ge','Georgia','+995'],['de','Germany','+49'],['gh','Ghana','+233'],
+        ['gi','Gibraltar','+350'],['gr','Greece','+30'],['gl','Greenland','+299'],['gd','Grenada','+1473'],
+        ['gp','Guadeloupe','+590'],['gu','Guam','+1671'],['gt','Guatemala','+502'],['gg','Guernsey','+44'],
+        ['gn','Guinea','+224'],['gw','Guinea-Bissau','+245'],['gy','Guyana','+592'],['ht','Haiti','+509'],
+        ['hn','Honduras','+504'],['hk','Hong Kong','+852'],['hu','Hungary','+36'],['is','Iceland','+354'],
+        ['in','India','+91'],['id','Indonesia','+62'],['ir','Iran','+98'],['iq','Iraq','+964'],
+        ['ie','Ireland','+353'],['im','Isle of Man','+44'],['il','Israel','+972'],['it','Italy','+39'],
+        ['jm','Jamaica','+1876'],['jp','Japan','+81'],['je','Jersey','+44'],['jo','Jordan','+962'],
+        ['kz','Kazakhstan','+7'],['ke','Kenya','+254'],['ki','Kiribati','+686'],['xk','Kosovo','+383'],
+        ['kw','Kuwait','+965'],['kg','Kyrgyzstan','+996'],['la','Laos','+856'],['lv','Latvia','+371'],
+        ['lb','Lebanon','+961'],['ls','Lesotho','+266'],['lr','Liberia','+231'],['ly','Libya','+218'],
+        ['li','Liechtenstein','+423'],['lt','Lithuania','+370'],['lu','Luxembourg','+352'],['mo','Macao','+853'],
+        ['mg','Madagascar','+261'],['mw','Malawi','+265'],['my','Malaysia','+60'],['mv','Maldives','+960'],
+        ['ml','Mali','+223'],['mt','Malta','+356'],['mh','Marshall Islands','+692'],['mq','Martinique','+596'],
+        ['mr','Mauritania','+222'],['mu','Mauritius','+230'],['yt','Mayotte','+262'],['mx','Mexico','+52'],
+        ['fm','Micronesia','+691'],['md','Moldova','+373'],['mc','Monaco','+377'],['mn','Mongolia','+976'],
+        ['me','Montenegro','+382'],['ms','Montserrat','+1664'],['ma','Morocco','+212'],['mz','Mozambique','+258'],
+        ['mm','Myanmar','+95'],['na','Namibia','+264'],['nr','Nauru','+674'],['np','Nepal','+977'],
+        ['nl','Netherlands','+31'],['nc','New Caledonia','+687'],['nz','New Zealand','+64'],['ni','Nicaragua','+505'],
+        ['ne','Niger','+227'],['ng','Nigeria','+234'],['nu','Niue','+683'],['nf','Norfolk Island','+672'],
+        ['kp','North Korea','+850'],['mk','North Macedonia','+389'],['mp','Northern Mariana Islands','+1670'],['no','Norway','+47'],
+        ['om','Oman','+968'],['pk','Pakistan','+92'],['pw','Palau','+680'],['ps','Palestine','+970'],
+        ['pa','Panama','+507'],['pg','Papua New Guinea','+675'],['py','Paraguay','+595'],['pe','Peru','+51'],
+        ['ph','Philippines','+63'],['pl','Poland','+48'],['pt','Portugal','+351'],['pr','Puerto Rico','+1787'],
+        ['qa','Qatar','+974'],['re','Réunion','+262'],['ro','Romania','+40'],['ru','Russia','+7'],
+        ['rw','Rwanda','+250'],['bl','Saint Barthélemy','+590'],['sh','Saint Helena','+290'],['kn','Saint Kitts and Nevis','+1869'],
+        ['lc','Saint Lucia','+1758'],['mf','Saint Martin','+590'],['pm','Saint Pierre and Miquelon','+508'],['vc','Saint Vincent and the Grenadines','+1784'],
+        ['ws','Samoa','+685'],['sm','San Marino','+378'],['st','São Tomé and Príncipe','+239'],['sa','Saudi Arabia','+966'],
+        ['sn','Senegal','+221'],['rs','Serbia','+381'],['sc','Seychelles','+248'],['sl','Sierra Leone','+232'],
+        ['sg','Singapore','+65'],['sx','Sint Maarten','+1721'],['sk','Slovakia','+421'],['si','Slovenia','+386'],
+        ['sb','Solomon Islands','+677'],['so','Somalia','+252'],['za','South Africa','+27'],['kr','South Korea','+82'],
+        ['ss','South Sudan','+211'],['es','Spain','+34'],['lk','Sri Lanka','+94'],['sd','Sudan','+249'],
+        ['sr','Suriname','+597'],['sj','Svalbard and Jan Mayen','+47'],['se','Sweden','+46'],['ch','Switzerland','+41'],
+        ['sy','Syria','+963'],['tw','Taiwan','+886'],['tj','Tajikistan','+992'],['tz','Tanzania','+255'],
+        ['th','Thailand','+66'],['tl','Timor-Leste','+670'],['tg','Togo','+228'],['tk','Tokelau','+690'],
+        ['to','Tonga','+676'],['tt','Trinidad and Tobago','+1868'],['tn','Tunisia','+216'],['tr','Turkey','+90'],
+        ['tm','Turkmenistan','+993'],['tc','Turks and Caicos Islands','+1649'],['tv','Tuvalu','+688'],['ug','Uganda','+256'],
+        ['ua','Ukraine','+380'],['ae','United Arab Emirates','+971'],['gb','United Kingdom','+44'],['us','United States','+1'],
+        ['uy','Uruguay','+598'],['vi','US Virgin Islands','+1340'],['uz','Uzbekistan','+998'],['vu','Vanuatu','+678'],
+        ['va','Vatican City','+379'],['ve','Venezuela','+58'],['vn','Vietnam','+84'],['wf','Wallis and Futuna','+681'],
+        ['eh','Western Sahara','+212'],['ye','Yemen','+967'],['zm','Zambia','+260'],['zw','Zimbabwe','+263']
+    ];
+    var DEFAULT_ISO = 'de';
+    var ccBtn = document.getElementById('cxCcBtn');
+    var ccPop = document.getElementById('cxCcPop');
+    var ccList = document.getElementById('cxCcList');
+    var ccSearch = document.getElementById('cxCcSearch');
+    var ccEmpty = document.getElementById('cxCcEmpty');
+    var ccFlag = document.getElementById('cxCcFlag');
+    var ccCode = document.getElementById('cxCcCode');
+    var ccIso = DEFAULT_ISO;
+
+    function flagUrl(iso, w) { return 'https://flagcdn.com/w' + w + '/' + iso + '.png'; }
+
+    COUNTRIES.forEach(function (c) {
+        var li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.dataset.iso = c[0];
+        li.dataset.code = c[2];
+        li.innerHTML =
+            '<img src="' + flagUrl(c[0], 40) + '" srcset="' + flagUrl(c[0], 80) + ' 2x" alt="" width="24" height="18" loading="lazy">' +
+            '<span class="n"></span><span class="c">' + c[2] + '</span>';
+        li.querySelector('.n').textContent = c[1];
+        ccList.appendChild(li);
+    });
+
+    function setCountry(iso) {
+        var item = null;
+        Array.prototype.forEach.call(ccList.children, function (li) {
+            var on = li.dataset.iso === iso;
+            li.setAttribute('aria-selected', on ? 'true' : 'false');
+            if (on) item = li;
+        });
+        if (!item) return;
+        ccIso = iso;
+        codeEl.value = item.dataset.code;
+        ccCode.textContent = item.dataset.code;
+        ccFlag.src = flagUrl(iso, 40);
+        ccFlag.srcset = flagUrl(iso, 80) + ' 2x';
+    }
+    function openList() {
+        ccPop.hidden = false;
+        ccBtn.setAttribute('aria-expanded', 'true');
+        ccSearch.value = '';
+        filterList();
+        var sel = ccList.querySelector('[aria-selected="true"]');
+        if (sel) ccList.scrollTop = sel.offsetTop - 6;
+        if (window.matchMedia('(min-width:641px)').matches) ccSearch.focus();   // avoids the phone keyboard popping up
+    }
+    function closeList() {
+        ccPop.hidden = true;
+        ccBtn.setAttribute('aria-expanded', 'false');
+    }
+    ccBtn.addEventListener('click', function () { ccPop.hidden ? openList() : closeList(); });
+    ccList.addEventListener('click', function (e) {
+        var li = e.target.closest('li');
+        if (!li) return;
+        setCountry(li.dataset.iso);
+        closeList();
+        phoneEl.focus();
+    });
+    document.addEventListener('click', function (e) {
+        if (!ccPop.hidden && !e.target.closest('.dy-phone-row')) closeList();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !ccPop.hidden) { closeList(); ccBtn.focus(); }
+    });
+    // search by country name or code (e.g. "ja" or "+81")
+    function filterList() {
+        var q = ccSearch.value.trim().toLowerCase().replace(/^\+/, '');
+        var shown = 0;
+        Array.prototype.forEach.call(ccList.children, function (li) {
+            var name = li.querySelector('.n').textContent.toLowerCase();
+            var code = li.dataset.code.replace('+', '');
+            var ok = !q || name.indexOf(q) !== -1 || code.indexOf(q) === 0;
+            li.hidden = !ok;
+            if (ok) shown++;
+        });
+        ccEmpty.hidden = shown !== 0;
+    }
+    ccSearch.addEventListener('input', filterList);
+    setCountry(DEFAULT_ISO);
+
+    /* ---------- Phone: allow digits only while typing ---------- */
+    phoneEl.addEventListener('input', function () {
+        phoneEl.value = phoneEl.value.replace(/[^\d\s\-().]/g, '');
+    });
+
     /* ---------- Submit ---------- */
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -537,10 +743,20 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 
         var first = form.elements['first_name'].value.trim();
         var last = form.elements['last_name'].value.trim();
-        var phone = form.elements['phone'].value.trim();
+
+        // country code + number (spaces, dashes and a leading 0 are removed)
+        var digits = phoneEl.value.replace(/\D/g, '').replace(/^0+/, '');
+        var phone = digits ? codeEl.value + digits : '';
+        phoneFull.value = phone;
 
         if (!first || !last || !phone) {
             setStatus('Please enter your first name, last name and phone number.', 'err');
+            return;
+        }
+
+        var totalDigits = phone.replace(/\D/g, '').length;
+        if (totalDigits < 7 || totalDigits > 15) {
+            setStatus('Please enter a valid phone number.', 'err');
             return;
         }
 
@@ -568,6 +784,8 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 
             if (res.ok && res.d.ok) {
                 form.reset();
+                phoneFull.value = '';
+                setCountry(DEFAULT_ISO);
                 setStatus('');
                 setButton('locked');   // stays locked while the popup is open
                 openSuccess();
