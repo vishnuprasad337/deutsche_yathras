@@ -1,6 +1,7 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
 {% load image_tags %}
+{% load list_tags %}
 {% block title %}{{ package.name }} Tour Package | Deutsche Yathras{% endblock %}
 
 {% block extra_css %}
@@ -88,7 +89,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-btn i{transition:transform .3s;} .dy-btn:hover i{transform:translateX(5px);}
 .dy-btn:focus-visible{outline:3px solid var(--dy-gold);outline-offset:3px;}
 
-/* WhatsApp "Ask for Itinerary" button (light background version, used under the facts) */
+/* WhatsApp "Ask for Itinerary" button */
 .dy-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;
     padding:14px 28px;border-radius:50px;background:#fff;border:1.5px solid var(--dy-navy);color:var(--dy-navy);
     font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;
@@ -100,7 +101,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-wa:focus-visible{outline:3px solid var(--dy-gold);outline-offset:3px;}
 .dy-wa-row{margin-top:22px;}
 
-/* scroll reveal: left column slides from the left, right from the right */
+/* scroll reveal */
 .rv-ready .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s);}
 .rv-ready .rv.in{opacity:1;transform:none;}
 .rv-ready .rv-left{transform:translateX(-90px);}
@@ -153,15 +154,33 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-desc p:last-child{margin-bottom:0;}
 
 /* ==========================================
-   HIGHLIGHTS + INCLUSIONS (inside the main column, after the description)
+   HIGHLIGHTS + INCLUSIONS
 ========================================== */
 .dy-block{padding:34px 36px;background:#fff;border-radius:30px;box-shadow:0 10px 30px rgba(20,48,94,.08);}
-.dy-block .dy-label{margin-bottom:20px;}
+.dy-block .dy-label{margin-bottom:22px;}
+
+/* Highlights: clean vertical list, one per row */
 .dy-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
 .dy-checks li{position:relative;padding-left:42px;color:var(--dy-text);font-size:16.5px;line-height:1.6;}
 .dy-checks li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:0;top:-1px;
     width:28px;height:28px;border-radius:50%;background:var(--dy-soft);color:var(--dy-orange);font-size:12px;
     display:flex;align-items:center;justify-content:center;}
+
+/* Inclusions: card grid, each item in its own card */
+.dy-inc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.dy-inc-item{display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;
+    background:var(--dy-soft);border:1px solid rgba(20,48,94,.06);border-radius:18px;
+    color:var(--dy-navy);font-size:15.5px;font-weight:600;line-height:1.4;
+    transition:transform .3s,background .3s,border-color .3s,box-shadow .3s;}
+.dy-inc-item:hover{transform:translateY(-3px);background:#fff;border-color:rgba(244,129,63,.45);
+    box-shadow:0 12px 26px rgba(20,48,94,.12);}
+.dy-inc-ico{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--dy-orange),var(--dy-gold));color:#fff;font-size:14px;
+    box-shadow:0 6px 14px rgba(244,129,63,.35);}
+.dy-inc-text{flex:1;min-width:0;overflow-wrap:anywhere;}
+@media(max-width:767px){
+    .dy-inc-grid{grid-template-columns:1fr;}
+}
 
 /* ==========================================
    SIDEBAR
@@ -171,7 +190,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-box h3{margin:0 0 18px;color:var(--dy-navy);font-family:"Playfair Display",Georgia,serif !important;
     font-weight:800 !important;font-size:26px;line-height:1.2;}
 
-/* More Packages: image cards */
+/* More Packages */
 .dy-more{padding:28px 22px 22px;}
 .dy-more .dy-eyebrow{margin:0 0 6px 8px;}
 .dy-more h3{margin:0 0 16px 8px;}
@@ -208,7 +227,6 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 .dy-cta-card .dy-btn{background:var(--dy-navy);box-shadow:0 10px 22px rgba(20,48,94,.3);width:100%;}
 .dy-cta-card .dy-btn:hover{background:#fff;color:var(--dy-navy);}
 
-/* WhatsApp button inside the orange card: white outline, full width, under Book Now */
 .dy-cta-card .dy-wa{width:100%;margin-top:12px;background:transparent;border-color:rgba(255,255,255,.9);color:#fff;box-shadow:none;}
 .dy-cta-card .dy-wa i{color:#fff;transition:color .3s ease;}
 .dy-cta-card .dy-wa:hover{background:#fff;border-color:#fff;color:var(--dy-navy);}
@@ -233,7 +251,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 @media(prefers-reduced-motion:reduce){
     .dy-sec::before{animation:none !important;}
     .rv-ready .rv{opacity:1;transform:none;transition:none;}
-    .dy-btn,.dy-wa{transition:none !important;}
+    .dy-btn,.dy-wa,.dy-inc-item{transition:none !important;}
 }
 </style>
 {% endblock %}
@@ -270,7 +288,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 
 <div class="dy-flow">
 
-<!-- ============ MAIN BAND: title, image, description, highlights, inclusions + sidebar ============ -->
+<!-- ============ MAIN BAND ============ -->
 <section class="dy-sec dy-sec-1">
     <div class="dy-wrap">
         <div class="row g-4 g-xl-5">
@@ -304,7 +322,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                             </div>
                         </div>
 
-                        <!-- WHATSAPP: Ask for Itinerary (visible near the top, also on mobile).
+                        <!-- WHATSAPP: Ask for Itinerary
                              To change the number, edit 4915259283551 (country code + number, no + or spaces).
                              To change the message, edit the text after ?text= -->
                         <div class="dy-wa-row">
@@ -348,24 +366,29 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
                         </div>
                     </div>
 
-                    <!-- 4. Highlights (right after the description) -->
+                    <!-- 4. Highlights (each item split onto its own row) -->
                     {% if package.highlights_list %}
                     <div class="dy-block rv rv-right">
                         <div class="dy-eyebrow"><i class="fa-solid fa-crown"></i>Highlights</div>
                         <h3 class="dy-label">What you will love</h3>
                         <ul class="dy-checks">
-                            {% for h in package.highlights_list %}<li>{{ h|striptags }}</li>{% endfor %}
+                            {% for h in package.highlights_list|split_items %}<li>{{ h }}</li>{% endfor %}
                         </ul>
                     </div>
                     {% endif %}
 
-                    <!-- 5. Inclusions (after the highlights) -->
+                    <!-- 5. Inclusions (each item in its own card) -->
                     {% if package.inclusions_list %}
                     <div class="dy-block rv rv-right">
                         <div class="dy-eyebrow"><i class="fa-solid fa-crown"></i>Inclusions</div>
                         <h3 class="dy-label">What is included</h3>
-                        <ul class="dy-checks">
-                            {% for i in package.inclusions_list %}<li>{{ i|striptags }}</li>{% endfor %}
+                        <ul class="dy-inc-grid">
+                            {% for i in package.inclusions_list|split_items %}
+                            <li class="dy-inc-item">
+                                <span class="dy-inc-ico" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                                <span class="dy-inc-text">{{ i }}</span>
+                            </li>
+                            {% endfor %}
                         </ul>
                     </div>
                     {% endif %}
