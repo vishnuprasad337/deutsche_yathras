@@ -416,8 +416,7 @@ header.main-header .main-menu ul li a:hover{color:#b58b4b !important;}
 
                         <div class="dy-pkg-price">
                             {% if package.price_from %}
-                                <small>Starting from</small>
-                                <strong><span class="dy-pkg-currency">₹</span>{{ package.price_from|floatformat:"0g" }}</strong>
+                                <small>Starting from</small><strong><span class="dy-pkg-currency">€</span>{{ package.price_from|floatformat:"0g" }}</strong>strong><span class="dy-pkg-currency">₹</span>{{ package.price_from|floatformat:"0g" }}</strong>
                                 <small>Per person</small>
                             {% else %}
                                 <small>Customised pricing</small>
