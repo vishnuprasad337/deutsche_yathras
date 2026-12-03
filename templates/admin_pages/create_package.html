@@ -33,6 +33,19 @@
                                     <input type="file" name="main_image" id="main_image"
                                         class="form-control modern-input image-input"
                                         data-preview-id="imagePreview" accept="image/*" {% if not package %}required{% endif %}>
+
+                                    <div class="paste-divider"><span>or</span></div>
+
+                                    <div id="pasteZone" class="paste-zone" tabindex="0" role="button"
+                                        aria-label="Paste image from clipboard">
+                                        <div class="paste-zone-icon">📋</div>
+                                        <div class="paste-zone-text">
+                                            <strong>Paste image here</strong>
+                                            <span>Click this box and press Ctrl+V (Cmd+V on Mac)</span>
+                                        </div>
+                                    </div>
+                                    <div id="pasteStatus" class="form-text paste-status"></div>
+
                                     <div class="form-text">Recommended size: 800x600 pixels. Max size: 2MB</div>
                                     <div id="imagePreview" class="image-preview mt-2" {% if not form.instance.main_image %}style="display:none;"{% else %}style="display:flex;"{% endif %}>
                                         {% if form.instance.main_image %}
@@ -136,6 +149,21 @@
     .featured-switch .form-check-input { width: 2.75rem; height: 1.45rem; cursor: pointer; }
     .featured-switch .form-check-input:checked { background-color: #4f46e5; border-color: #4f46e5; }
     .featured-switch .form-check-label { margin-left: 0.6rem; cursor: pointer; }
+
+    /* Paste image zone */
+    .paste-divider { display: flex; align-items: center; margin: 0.75rem 0; color: #9ca3af; font-size: 0.85rem; }
+    .paste-divider::before, .paste-divider::after { content: ""; flex: 1; height: 1px; background: #e5e7eb; }
+    .paste-divider span { padding: 0 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .paste-zone { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.2rem; border: 2px dashed #d1d5db; border-radius: 8px; background: #f9fafb; cursor: pointer; outline: none; transition: border-color 0.2s, background 0.2s; }
+    .paste-zone:hover { border-color: #a5b4fc; background: #f5f6ff; }
+    .paste-zone:focus, .paste-zone.active { border-color: #4f46e5; background: #eef0ff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+    .paste-zone-icon { font-size: 1.6rem; line-height: 1; }
+    .paste-zone-text { display: flex; flex-direction: column; }
+    .paste-zone-text strong { color: #111827; font-weight: 600; }
+    .paste-zone-text span { color: #6b7280; font-size: 0.85rem; }
+    .paste-status { min-height: 1.2rem; margin-top: 0.4rem; }
+    .paste-status.success { color: #059669; }
+    .paste-status.error { color: #dc2626; }
 </style>
 {% endblock %}
 
@@ -154,6 +182,7 @@
             }
         });
 
+        // ---------- Image preview (works for upload and paste) ----------
         document.querySelectorAll('.image-input').forEach(input => {
             input.addEventListener('change', function () {
                 const previewId = this.getAttribute('data-preview-id');
@@ -170,6 +199,78 @@
                     preview.innerHTML = '';
                 }
             });
+        });
+
+        // ---------- Paste image support ----------
+        const fileInput = document.getElementById('main_image');
+        const pasteZone = document.getElementById('pasteZone');
+        const pasteStatus = document.getElementById('pasteStatus');
+        const MAX_SIZE = 2 * 1024 * 1024; // 2MB
+
+        function setStatus(message, type) {
+            pasteStatus.textContent = message;
+            pasteStatus.className = 'form-text paste-status ' + (type || '');
+        }
+
+        function setImageFile(file) {
+            const ext = (file.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('+xml', '');
+            const named = new File([file], 'pasted-image-' + Date.now() + '.' + ext, {
+                type: file.type,
+                lastModified: Date.now()
+            });
+
+            const dt = new DataTransfer();
+            dt.items.add(named);
+            fileInput.files = dt.files;
+
+            // Triggers the preview handler above
+            fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+
+            const sizeKB = Math.round(named.size / 1024);
+            if (named.size > MAX_SIZE) {
+                setStatus('Image pasted (' + sizeKB + ' KB), but it is over the 2MB limit. Please use a smaller image.', 'error');
+            } else {
+                setStatus('Image pasted successfully (' + sizeKB + ' KB).', 'success');
+            }
+        }
+
+        document.addEventListener('paste', function (e) {
+            // Don't hijack pastes inside the rich text editors or normal text fields
+            const target = e.target;
+            if (target.closest && target.closest('.ck-editor')) return;
+            if (target.matches && target.matches('input[type="text"], input[type="number"], textarea')) return;
+
+            const items = (e.clipboardData && e.clipboardData.items) || [];
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].kind === 'file' && items[i].type.startsWith('image/')) {
+                    const file = items[i].getAsFile();
+                    if (file) {
+                        e.preventDefault();
+                        setImageFile(file);
+                        pasteZone.classList.add('active');
+                        setTimeout(() => pasteZone.classList.remove('active'), 800);
+                        return;
+                    }
+                }
+            }
+
+            // Only complain if the user pasted while focused on the paste box
+            if (pasteZone.contains(target) || target === pasteZone) {
+                setStatus('No image found in the clipboard. Copy an image first, then paste.', 'error');
+            }
+        });
+
+        // Click to focus the paste zone
+        pasteZone.addEventListener('click', function () {
+            pasteZone.focus();
+            setStatus('Ready. Press Ctrl+V (Cmd+V on Mac) to paste your image.', '');
+        });
+
+        // Clear the status when a file is chosen with the normal uploader
+        fileInput.addEventListener('change', function () {
+            if (this.files[0] && !this.files[0].name.startsWith('pasted-image-')) {
+                setStatus('', '');
+            }
         });
     });
 </script>
