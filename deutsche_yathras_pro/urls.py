@@ -40,7 +40,7 @@ def robots_txt(request):
 def health_check(request):
     return JsonResponse({
         "status": "ok",
-        "message": "Dream Casa is running successfully"
+        "message": "Deushe is running successfully"
     })
 
 
