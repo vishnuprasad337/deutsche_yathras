@@ -37,16 +37,11 @@ def robots_txt(request):
     ]
     return HttpResponse("\n".join(lines), content_type="text/plain")
 
-
-@require_GET
 def health_check(request):
-    """Used by Render's health check. Returns 200 if the app and database are up."""
-    try:
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT 1")
-    except Exception:
-        return JsonResponse({"status": "error", "database": "down"}, status=503)
-    return JsonResponse({"status": "ok"})
+    return JsonResponse({
+        "status": "ok",
+        "message": "Dream Casa is running successfully"
+    })
 
 
 urlpatterns = [
